@@ -1,0 +1,1416 @@
+\documentclass[14pt,a4paper]{extarticle}
+
+% ==============================================================================
+% ОТЧЕТ ПО ЛАБОРАТОРНОЙ РАБОТЕ № 9 (СТАНДАРТ СТП 01-2017, БГУИР, ПОИТ)
+% ==============================================================================
+
+% --- 1. Поддержка кириллицы, кодировок и шрифтов (СТП 01-2017) ---
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{tempora}
+
+% --- 2. Геометрия страницы по СТП 01-2017 (Левое 30мм, Правое 15мм, Верх/Низ 20мм) ---
+\usepackage[a4paper, left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+
+% --- 3. Межстрочный интервал и абзацный отступ (1.25 см) ---
+\usepackage{setspace}
+\setstretch{1.25}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% --- 4. Предотвращение выезда за границы ---
+\sloppy
+\emergencystretch=2.5em
+\righthyphenmin=2
+\lefthyphenmin=2
+
+% --- 5. Математические пакеты и таблицы ---
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+% --- 6. Подписи к рисункам и таблицам по СТП 01-2017 (длинное тире, без точек) ---
+\DeclareCaptionLabelSeparator{emdash}{~---~}
+\captionsetup[figure]{name=Рисунок, labelsep=emdash, justification=centering, font=normalfont, size=normalsize}
+\captionsetup[table]{name=Таблица, labelsep=emdash, justification=raggedright, singlelinecheck=false, font=normalfont, size=normalsize}
+
+% --- 7. Заголовки разделов и подразделов по СТП 01-2017 ---
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\normalsize\raggedright}{\thesection}{1em}{\MakeUppercase}
+\titleformat{\subsection}[block]{\bfseries\normalsize\raggedright}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize\raggedright}{\thesubsubsection}{1em}{}
+
+\providecommand{\sectionbreak}{}
+\renewcommand{\sectionbreak}{\clearpage}
+
+\titlespacing*{\section}{\parindent}{18pt}{18pt}
+\titlespacing*{\subsection}{\parindent}{18pt}{18pt}
+\titlespacing*{\subsubsection}{\parindent}{18pt}{18pt}
+
+% --- 8. Листинги кода по СТП 01-2017 ---
+\usepackage{fvextra}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{CodeListing}{Verbatim}{
+    fontsize=\fontsize{9pt}{11pt}\selectfont,
+    frame=none,
+    breaklines=true
+}
+
+% --- 9. Списки: маркер-дефис -, отступ 1.25 см ---
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.25cm}
+\setlist[enumerate]{label=\arabic*., leftmargin=1.25cm}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=1.25cm}
+\setlist[enumerate,2]{label=\arabic{enumi}.\arabic*., leftmargin=1.25cm}
+\setlist[itemize]{label=-, leftmargin=1.25cm}
+\renewcommand{\labelitemi}{-}
+\renewcommand{\labelitemii}{-}
+
+% --- 10. Нумерация страниц справа внизу ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=blue
+}
+
+\begin{document}
+
+% ==============================================================================
+% 1. ТИТУЛЬНЫЙ ЛИСТ
+% ==============================================================================
+\begin{titlepage}
+    \begin{center}
+        Министерство образования Республики Беларусь\\[0.15cm]
+        Учреждение образования\\[0.15cm]
+        «БЕЛОРУССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ\\
+        ИНФОРМАТИКИ И РАДИОЭЛЕКТРОНИКИ»
+    \end{center}
+
+    \vspace{0.4cm}
+
+    \begin{flushleft}
+        Факультет компьютерных систем и сетей\\[0.1cm]
+        Кафедра программного обеспечения информационных технологий\\[0.1cm]
+        Дисциплина: Методы машинного обучения (ММО)
+    \end{flushleft}
+
+    \vspace{2.2cm}
+
+    \begin{center}
+        \large\textbf{ОТЧЕТ}\\[0.2cm]
+        \normalsize
+        {по лабораторной работе № 9}\\[0.3cm]
+        Тема работы: Генеративно-состязательные нейронные сети
+    \end{center}
+
+    \vspace{2.5cm}
+
+    \noindent
+    \begin{tabular}{@{}p{0.62\textwidth}@{}p{0.38\textwidth}@{}}
+        Выполнила: & \\
+        студентка гр. 351002 & Алексейчик Я.\,Н. \\[0.5cm]
+        Проверил: & Лебедевич А.\,В.
+    \end{tabular}
+
+    \vfill
+
+    \begin{center}
+        Минск 2026
+    \end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% ==============================================================================
+% 2. ЦЕЛЬ РАБОТЫ
+% ==============================================================================
+\section{Цель работы}
+
+Целью лабораторной работы является:
+\begin{itemize}
+    \item изучение математических принципов генеративно-состязательных нейронных сетей (GAN) и динамики равновесия Нэша в минимаксной игре;
+    \item освоение правил подготовки изображений, нормализации под функцию активации \texttt{tanh} и сборки асинхронного конвейера \texttt{tf.data.Dataset};
+    \item разработка архитектуры глубокой свёрточной сети \texttt{DCGAN} с использованием слоёв \texttt{Conv2DTranspose}, \texttt{BatchNormalization}, \texttt{Conv2D(strides=2)}, \texttt{LeakyReLU} и \texttt{Dropout};
+    \item реализация собственного цикла обучения на базе двух раздельных лент \texttt{tf.GradientTape} (а также проверка альтернативной схемы с \texttt{train\_on\_batch}), оптимизатора \texttt{Adam} и функции потерь \texttt{BinaryCrossentropy(from\_logits=True)};
+    \item количественная оценка качества генерации метриками \textbf{Inception Score (IS)} и \textbf{Fr\'echet Inception Distance (FID)} и проведение серии экспериментов по модификации архитектуры, функций потерь (LSGAN, WGAN, WGAN-GP, Hinge) и гиперпараметров.
+\end{itemize}
+
+% ==============================================================================
+% 3. ТЕОРЕТИЧЕСКАЯ ЧАСТЬ (не более 4 страниц)
+% ==============================================================================
+\section{Теоретическая часть}
+
+\subsection{Минимаксная постановка и равновесие Нэша}
+Генеративно-состязательная сеть (GAN) объединяет две нейронные сети: генератор $G(z; \theta_G)$, отображающий случайный шум $z \sim p_z(z) = \mathcal{N}(0, I)$ размерности $d_z$ в пространство изображений, и дискриминатор $D(x; \theta_D)$, оценивающий вероятность того, что образец $x$ принадлежит реальному распределению $p_{\text{data}}$. Обучение формализуется как минимаксная игра:
+\begin{equation}
+    \min_G \max_D \; V(D, G) = \mathbb{E}_{x \sim p_{\text{data}}}\big[\log D(x)\big] + \mathbb{E}_{z \sim p_z}\big[\log\big(1 - D(G(z))\big)\big].
+\end{equation}
+
+При фиксированном генераторе $G$ оптимальный дискриминатор задаётся отношением плотностей:
+\begin{equation}
+    D^*_G(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)},
+\end{equation}
+где $p_g$ --- распределение, порождаемое генератором $G(z)$. Подстановка (2) в (1) сводит задачу минимизации по $G$ к дивергенции Дженсена--Шеннона:
+\begin{equation}
+    V(D^*_G, G) = -\ln 4 + 2\,D_{JS}\big(p_{\text{data}} \,\|\, p_g\big),
+\end{equation}
+где минимум $V = -\ln 4$ достигается при $p_g = p_{\text{data}}$, когда $D^*(x) = 0.5$ всюду, а значения потерь при стандартных метках равны $\mathcal{L}_D = 2\ln 2 \approx 1.386$ и $\mathcal{L}_G = \ln 2 \approx 0.693$.
+
+В начале обучения $D$ уверенно отбрасывает подделки ($D(G(z)) \to 0$), где производная $\ln(1 - D(G(z)))$ близка к нулю. Для исключения затухания градиентов применяется \emph{non-saturating} целевая функция генератора:
+\begin{equation}
+    \mathcal{L}_G = -\mathbb{E}_{z \sim p_z}\big[\log D(G(z))\big].
+\end{equation}
+Выходной слой $D$ оставляют линейным (логит $a$), вычисляя бинарную кросс-энтропию через численно устойчивое тождество Log-Sum-Exp (\texttt{from\_logits=True}):
+\begin{equation}
+    \ell(a, y) = \max(a, 0) - a \cdot y + \ln\big(1 + e^{-|a|}\big).
+\end{equation}
+
+\subsection{Архитектура DCGAN и тонкости оптимизации}
+Архитектура \textbf{DCGAN} заменяет детерминированный пулинг (\texttt{MaxPooling2D}, пропускающий обратный градиент лишь через 25\% пикселей окна $2\times2$) обучаемыми свёрточными слоями \texttt{Conv2D} с шагом \texttt{strides=2}. В генераторе повышение разрешения выполняется слоями \texttt{Conv2DTranspose} с ядром $4\times4$ и шагом $2$: кратность размера ядра шагу ($4 \bmod 2 = 0$) устраняет регулярные «шахматные» артефакты перекрытия. Перед слоями \texttt{BatchNormalization} отключается вектор смещения (\texttt{use\_bias=False}), так как центрирование по батчу линейно сокращает свободный член.
+
+Выходной слой генератора использует гиперболический тангенс $\tanh(x) \in [-1, 1]$, поэтому входные изображения нормируются в $[-1, 1]$: центрирование устраняет сонаправленный перекос градиентов, а максимальная производная $\tanh'(0) = 1.0$ в 4 раза выше пика сигмоиды $\sigma'(0) = 0.25$. В оптимизаторе \texttt{Adam} коэффициент момента снижается с $\beta_1 = 0.9$ до $\beta_1 = 0.5$, что сокращает эффективное окно памяти с 10 до 2 шагов и подавляет осцилляции вокруг седловой точки.
+
+\subsection{Альтернативные функции потерь и метрики качества}
+Помимо логистической потери (BCE), исследуются четыре модификации состязательного функционала:
+\begin{itemize}
+    \item \textbf{LSGAN}: замена кросс-энтропии квадратичной ошибкой (\texttt{MSE}) эквивалентна минимизации $\chi^2$-дивергенции Пирсона и штрафует далёкие от границы образцы без насыщения логарифма;
+    \item \textbf{WGAN и WGAN-GP}: переход к метрике Вассерштейна-1 на классе $1$-липшицевых критиков через двойственность Канторовича--Рубинштейна. Вместо клиппинга весов в $[-0.01, 0.01]$ алгоритм \textbf{WGAN-GP} добавляет штраф $\lambda\,\mathbb{E}_{\hat{x}}\big[(\|\nabla_{\hat{x}} D(\hat{x})\|_2 - 1)^2\big]$ на случайных интерполяциях $\hat{x} = \varepsilon x + (1-\varepsilon)G(z)$ ($\lambda = 10$), требуя отказа от \texttt{BatchNormalization} и \texttt{Dropout} в критике;
+    \item \textbf{Hinge loss}: линейный зазор $\mathcal{L}_D = \mathbb{E}_x[\max(0, 1 - D(x))] + \mathbb{E}_z[\max(0, 1 + D(G(z)))]$ и $\mathcal{L}_G = -\mathbb{E}_z[D(G(z))]$ прекращает обновление критика на уверенно разделённых примерах.
+\end{itemize}
+
+Качество генерации оценивается двумя комплементарными метриками по признакам $\phi(x) \in \mathbb{R}^{128}$ и апостериорным вероятностям $p(y \mid x)$ эталонного доменного классификатора MNIST-CNN:
+\begin{equation}
+    \mathrm{IS} = \exp\Big(\mathbb{E}_{x \sim p_g}\big[D_{KL}(p(y \mid x) \,\|\, p(y))\big]\Big), \quad
+    \mathrm{FID} = \|\mu_r - \mu_g\|_2^2 + \mathrm{Tr}\Big(\Sigma_r + \Sigma_g - 2(\Sigma_r \Sigma_g)^{1/2}\Big),
+\end{equation}
+где $\mu_r, \Sigma_r$ и $\mu_g, \Sigma_g$ --- средние и ковариационные матрицы признаков реальных и сгенерированных изображений (с регуляризацией $\varepsilon I$ для устойчивости матричного корня). Использование доменного экстрактора MNIST-CNN (в отличие от ImageNet-\texttt{InceptionV3}, где $\mathrm{IS} \approx 1.00$) делает $\mathrm{IS} \in [1, 10]$ чувствительным к чёткости и охвату всех 10 цифр.
+
+% ==============================================================================
+% 4. ФОРМУЛИРОВКА ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Формулировка индивидуального задания}
+
+В соответствии с заданием к лабораторной работе («ЛР 10 GAN»):
+\begin{enumerate}
+    \item \textbf{Загрузка и предобработка данных:} выбрать набор данных (MNIST); привести изображения к размеру $32\times32$ через \texttt{tf.image.resize} (и показать слой \texttt{Resizing}/\texttt{Rescaling}); выполнить нормализацию в диапазон $[-1, 1]$ под \texttt{tanh}; сформировать конвейер \texttt{tf.data.Dataset} с \texttt{.shuffle(buffer\_size)}, \texttt{.batch(...)} и \texttt{.prefetch(tf.data.AUTOTUNE)}.
+    \item \textbf{Определение архитектуры GAN:} создать генератор ($G$) и дискриминатор ($D$) с помощью \texttt{tf.keras.Sequential}; использовать архитектуру \texttt{DCGAN} с \texttt{Dense}, \texttt{Conv2DTranspose}, \texttt{BatchNormalization}, активациями \texttt{LeakyReLU} и выходом \texttt{tanh} в $G$, а также \texttt{Conv2D} с \texttt{strides=2} вместо \texttt{MaxPooling}, \texttt{LeakyReLU}, \texttt{Dropout} и \texttt{Dense(1)} без активации в $D$.
+    \item \textbf{Обучение модели:} реализовать поочерёдное обновление $D$ и $G$ с двумя \texttt{GradientTape} (\texttt{tf.stop\_gradient} для $D$ и \texttt{tape.watch} для $G$), а также продемонстрировать альтернативу с \texttt{train\_on\_batch}; применить \texttt{BinaryCrossentropy(from\_logits=True)} и оптимизаторы \texttt{Adam(learning\_rate=0.0002, beta\_1=0.5, beta\_2=0.999)}; отслеживать \texttt{loss\_D} и \texttt{loss\_G}.
+    \item \textbf{Оценка и визуализация результатов:} после каждой эпохи генерировать изображения из фиксированного вектора шума; рассчитать метрики качества \textbf{IS} и \textbf{FID}; сравнить распределения сгенерированных и реальных изображений (сетки, гистограммы яркости, карты попиксельного среднего).
+    \item \textbf{Эксперименты и улучшения:} варьировать архитектуру (число слоёв, фильтры, \texttt{BatchNormalization}, \texttt{ReLU}/\texttt{LeakyReLU}/\texttt{ELU}/\texttt{Swish}, \texttt{Dropout}); сравнить альтернативные функции потерь (LSGAN, WGAN с клиппингом, WGAN-GP, Hinge loss); исследовать гиперпараметры (\texttt{latent\_dim}, \texttt{batch\_size}, раздельные \texttt{learning\_rate} для $G$ и $D$, эпохи, соотношения шагов $1:1$, $2:1$, $1:2$).
+\end{enumerate}
+
+% ==============================================================================
+% 5. КОД РЕШЕНИЯ ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Код решения индивидуального задания}
+
+Ниже приведён полный исходный код всех исполняемых ячеек интерактивного ноутбука \texttt{lab09\_gan.ipynb}:
+
+\begin{CodeListing}
+# --- Блок кода 1 ---
+# ============================================================================
+# 0. Импорт библиотек, воспроизводимость и настройка визуализации (300 DPI)
+# ============================================================================
+import os
+import time
+import random
+import warnings
+from pathlib import Path
+
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
+warnings.filterwarnings("ignore")
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+from scipy import linalg
+from IPython.display import display
+
+# Фиксация всех генераторов случайных чисел (правило воспроизводимости из ЛР5)
+SEED = 42
+os.environ["PYTHONHASHSEED"] = str(SEED)
+random.seed(SEED)
+np.random.seed(SEED)
+keras.utils.set_random_seed(SEED)
+
+# Базовые константы эксперимента
+IMAGE_SIZE = 32
+CHANNELS = 1
+LATENT_DIM = 100
+BATCH_SIZE = 128
+LR_DEFAULT = 2e-4
+BETA_1 = 0.5
+BETA_2 = 0.999
+
+# Быстрый режим для smoke-тестирования (при обычном запуске равен False)
+SMOKE = os.environ.get("LAB_SMOKE") == "1"
+BASE_EPOCHS = 2 if SMOKE else 20
+LOSS_EPOCHS = 2 if SMOKE else 12
+ABL_EPOCHS = 2 if SMOKE else 8
+
+IMAGES_DIR = Path("images")
+RESULTS_DIR = Path("results")
+IMAGES_DIR.mkdir(exist_ok=True)
+RESULTS_DIR.mkdir(exist_ok=True)
+
+plt.rcParams.update({
+    "figure.dpi": 110,
+    "savefig.dpi": 300,
+    "font.size": 10,
+    "axes.titlesize": 11,
+    "axes.labelsize": 10,
+    "axes.grid": True,
+    "grid.alpha": 0.3,
+    "axes.axisbelow": True,
+    "figure.facecolor": "white",
+    "savefig.facecolor": "white",
+})
+sns.set_palette("deep")
+
+
+def save_plot(filename: str) -> None:
+    """Сохраняет текущую фигуру Matplotlib в папку images/ с разрешением 300 DPI."""
+    plt.savefig(IMAGES_DIR / filename, dpi=300, bbox_inches="tight")
+
+
+print(f"TensorFlow: {tf.__version__} | Keras: {keras.__version__}")
+print(f"Устройства: {[d.device_type for d in tf.config.list_physical_devices()]}")
+print(f"Режим: {'SMOKE' if SMOKE else 'FULL'} | SEED={SEED} | IMAGE_SIZE={IMAGE_SIZE} | BATCH_SIZE={BATCH_SIZE}")
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 2 ---
+def stratified_sample(images: np.ndarray, labels: np.ndarray, per_class: int, seed: int = SEED):
+    """Выбирает ровно по per_class примеров каждой цифры 0..9 без перекоса классов."""
+    rng = np.random.default_rng(seed)
+    idx_parts = []
+    for digit in range(10):
+        digit_idx = np.flatnonzero(labels == digit)
+        chosen = rng.choice(digit_idx, size=per_class, replace=False)
+        idx_parts.append(chosen)
+    idx = np.concatenate(idx_parts)
+    rng.shuffle(idx)
+    return images[idx], labels[idx]
+
+
+def preprocess_images(images: np.ndarray) -> np.ndarray:
+    """Приводит изображения (N, 28, 28) к (N, 32, 32, 1) и нормирует в [-1, 1]."""
+    resized = tf.image.resize(
+        images[..., None].astype("float32"),
+        [IMAGE_SIZE, IMAGE_SIZE],
+        method="bicubic",
+    ).numpy()
+    return np.clip(resized / 127.5 - 1.0, -1.0, 1.0).astype("float32")
+
+
+def make_dataset(images: np.ndarray, batch_size: int = BATCH_SIZE) -> tf.data.Dataset:
+    """Формирует оптимизированный конвейер tf.data.Dataset: shuffle -> batch -> prefetch."""
+    return (
+        tf.data.Dataset.from_tensor_slices(images)
+        .shuffle(buffer_size=len(images), seed=SEED, reshuffle_each_iteration=True)
+        .batch(batch_size, drop_remainder=True)
+        .prefetch(tf.data.AUTOTUNE)
+    )
+
+
+(x_tr_raw, y_tr_raw), (x_te_raw, y_te_raw) = keras.datasets.mnist.load_data()
+
+x_tr_sub, y_train = stratified_sample(x_tr_raw, y_tr_raw, per_class=1536, seed=SEED)
+x_te_sub, y_test = stratified_sample(x_te_raw, y_te_raw, per_class=256, seed=SEED + 1)
+x_exp_sub, y_exp = stratified_sample(x_tr_sub, y_train, per_class=640, seed=SEED + 2)
+
+X_train = preprocess_images(x_tr_sub)
+X_test = preprocess_images(x_te_sub)
+X_exp = preprocess_images(x_exp_sub)
+
+# Проверка альтернативного препроцессинга через слои Keras (из задания)
+keras_preproc = keras.Sequential([
+    layers.Input(shape=(28, 28, 1)),
+    layers.Resizing(IMAGE_SIZE, IMAGE_SIZE, interpolation="bicubic"),
+    layers.Rescaling(scale=1.0 / 127.5, offset=-1.0),
+], name="keras_preprocessing")
+sample_layer_out = np.clip(keras_preproc(x_tr_sub[:8, ..., None], training=False).numpy(), -1.0, 1.0)
+assert np.allclose(sample_layer_out, X_train[:8], atol=1e-5)
+
+ds_train = make_dataset(X_train, BATCH_SIZE)
+ds_exp = make_dataset(X_exp, BATCH_SIZE)
+
+print(f"X_train: {X_train.shape} | диапазон=[{X_train.min():.2f}, {X_train.max():.2f}] | среднее={X_train.mean():.3f}")
+print(f"X_test:  {X_test.shape}  | батчей в эпохе ds_train: {len(ds_train)} | ds_exp: {len(ds_exp)}")
+print("Баланс классов X_train:", np.bincount(y_train).tolist())
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 3 ---
+# Рис. 1. Предобработка данных и теоретическое сравнение sigmoid vs tanh (Лекция 11)
+fig, axes = plt.subplots(1, 3, figsize=(16, 4.4), gridspec_kw={"width_ratios": [1.5, 1.1, 1.2]})
+
+# а) Стратифицированная сетка 4x10 (по 4 примера каждой цифры 0..9)
+rows_grid = []
+for r in range(4):
+    row_imgs = [X_train[np.flatnonzero(y_train == d)[r]].squeeze() for d in range(10)]
+    rows_grid.append(np.concatenate(row_imgs, axis=1))
+grid_img = np.concatenate(rows_grid, axis=0)
+axes[0].imshow(grid_img, cmap="gray", vmin=-1, vmax=1)
+axes[0].set_title("а) MNIST 32x32 (по 4 примера цифр 0--9)")
+axes[0].axis("off")
+
+# б) Гистограмма яркости пикселей после нормировки в [-1, 1]
+axes[1].hist(X_train.ravel(), bins=50, color="#4C72B0", alpha=0.85, density=True)
+axes[1].axvline(-1.0, color="#333333", ls="--", lw=1, label="фон (-1)")
+axes[1].axvline(1.0, color="#C44E52", ls="--", lw=1, label="штрих (+1)")
+axes[1].set_title("б) Плотность яркости пикселей в [-1, 1]")
+axes[1].set_xlabel("Нормированная яркость")
+axes[1].set_ylabel("Плотность")
+axes[1].legend(fontsize=8)
+
+# в) Активации sigmoid vs tanh и их производные (из 02 Функции активации.ipynb)
+z_grid = np.linspace(-5, 5, 300)
+sig = 1.0 / (1.0 + np.exp(-z_grid))
+sig_grad = sig * (1.0 - sig)
+th = np.tanh(z_grid)
+th_grad = 1.0 - th ** 2
+
+axes[2].plot(z_grid, th, color="#4C72B0", lw=2.0, label=r"$\tanh(z)$")
+axes[2].plot(z_grid, th_grad, color="#4C72B0", lw=2.0, ls="--", label=r"$\tanh'(z)$ (пик 1.00)")
+axes[2].plot(z_grid, sig, color="#DD8452", lw=2.0, label=r"$\sigma(z)$")
+axes[2].plot(z_grid, sig_grad, color="#DD8452", lw=2.0, ls="--", label=r"$\sigma'(z)$ (пик 0.25)")
+axes[2].set_title("в) Преимущество градиента tanh над sigmoid")
+axes[2].set_xlabel("z")
+axes[2].set_ylabel("Значение / производная")
+axes[2].legend(fontsize=8, loc="upper left")
+
+plt.tight_layout(pad=1.5)
+save_plot("fig1_dataset_eda.png")
+plt.show()
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 4 ---
+def get_activation(name: str) -> layers.Layer:
+    """Возвращает слой нелинейной активации (поддержка LeakyReLU, ReLU, ELU, Swish)."""
+    activations = {
+        "leaky": lambda: layers.LeakyReLU(negative_slope=0.2),
+        "relu": lambda: layers.ReLU(),
+        "elu": lambda: layers.ELU(),
+        "swish": lambda: layers.Activation("swish"),
+    }
+    return activations[name]()
+
+
+def build_generator(
+    latent_dim: int = LATENT_DIM,
+    base_filters: int = 128,
+    act: str = "leaky",
+    use_bn: bool = True,
+    out_act: str = "tanh",
+) -> keras.Sequential:
+    """Создает генератор DCGAN: z -> 4x4 -> 8x8 -> 16x16 -> 32x32x1."""
+    model = keras.Sequential(name=f"G_{act}_bn{int(use_bn)}_f{base_filters}")
+    model.add(keras.Input(shape=(latent_dim,)))
+    model.add(layers.Dense(4 * 4 * base_filters, use_bias=not use_bn))
+    if use_bn:
+        model.add(layers.BatchNormalization())
+    model.add(get_activation(act))
+    model.add(layers.Reshape((4, 4, base_filters)))
+
+    for filters in (base_filters // 2, base_filters // 4):
+        model.add(
+            layers.Conv2DTranspose(
+                filters, kernel_size=4, strides=2, padding="same", use_bias=not use_bn
+            )
+        )
+        if use_bn:
+            model.add(layers.BatchNormalization())
+        model.add(get_activation(act))
+
+    model.add(
+        layers.Conv2DTranspose(
+            CHANNELS, kernel_size=4, strides=2, padding="same", activation=out_act
+        )
+    )
+    return model
+
+
+def build_discriminator(
+    base_filters: int = 32,
+    n_conv: int = 3,
+    dropout: float = 0.3,
+    act: str = "leaky",
+    use_sigmoid: bool = False,
+) -> keras.Sequential:
+    """Создает дискриминатор DCGAN на strided-свёртках без MaxPooling."""
+    model = keras.Sequential(name=f"D_c{n_conv}_f{base_filters}_drop{dropout}")
+    model.add(keras.Input(shape=(IMAGE_SIZE, IMAGE_SIZE, CHANNELS)))
+    for i in range(n_conv):
+        filters = base_filters * (2 ** i)
+        model.add(layers.Conv2D(filters, kernel_size=4, strides=2, padding="same"))
+        model.add(get_activation(act))
+        if dropout > 0:
+            model.add(layers.Dropout(dropout))
+    model.add(layers.Flatten())
+    model.add(layers.Dense(1, activation="sigmoid" if use_sigmoid else None))
+    return model
+
+
+G_demo = build_generator()
+D_demo = build_discriminator()
+G_demo.summary()
+print()
+D_demo.summary()
+
+# Проверка сквозного прямого прохода и численной устойчивости Log-Sum-Exp при z = 50.0
+z_test = tf.random.normal([4, LATENT_DIM], seed=SEED)
+x_fake_test = G_demo(z_test, training=False)
+logits_test = D_demo(x_fake_test, training=False)
+print(f"\nФормы: z={z_test.shape} -> G(z)={x_fake_test.shape} -> D(G(z))={logits_test.shape}")
+
+z_extreme = tf.constant([[50.0]], dtype=tf.float32)
+y_zero = tf.constant([[0.0]], dtype=tf.float32)
+bce_logits = keras.losses.BinaryCrossentropy(from_logits=True)(y_zero, z_extreme).numpy()
+bce_naive = keras.losses.BinaryCrossentropy(from_logits=False)(y_zero, tf.nn.sigmoid(z_extreme)).numpy()
+print(f"Тест устойчивости при z=50, y=0: from_logits=True -> {bce_logits:.4f} (точно 50.0), "
+      f"sigmoid + from_logits=False -> {bce_naive:.4f} (искажение от float32-насыщения)")
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 5 ---
+BCE_LOSS = keras.losses.BinaryCrossentropy(from_logits=True)
+MSE_LOSS = keras.losses.MeanSquaredError()
+
+
+# --- Демонстрация альтернативного подхода (gan_model + train_on_batch) ---
+def verify_train_on_batch_alternative() -> None:
+    """Проверяет на 1 батче правильный порядок .compile() при trainable=False."""
+    g_alt = build_generator()
+    d_alt = build_discriminator()
+
+    # 1. Сначала компилируем D в обучаемом состоянии
+    d_alt.trainable = True
+    d_alt.compile(
+        optimizer=keras.optimizers.Adam(LR_DEFAULT, beta_1=BETA_1, beta_2=BETA_2),
+        loss=BCE_LOSS,
+    )
+
+    # 2. Замораживаем D ТОЛЬКО для комбинированного графа gan_model
+    d_alt.trainable = False
+    z_in = keras.Input(shape=(LATENT_DIM,))
+    gan_model = keras.Model(z_in, d_alt(g_alt(z_in)), name="combined_gan")
+    gan_model.compile(
+        optimizer=keras.optimizers.Adam(LR_DEFAULT, beta_1=BETA_1, beta_2=BETA_2),
+        loss=BCE_LOSS,
+    )
+
+    # Шаг D (на смеси реальных и фейков) и шаг G (через gan_model.train_on_batch)
+    real_b = X_train[:BATCH_SIZE]
+    fake_b = g_alt.predict(tf.random.normal([BATCH_SIZE, LATENT_DIM], seed=SEED), verbose=0)
+    d_loss_real = d_alt.train_on_batch(real_b, np.ones((BATCH_SIZE, 1)) * 0.9)
+    d_loss_fake = d_alt.train_on_batch(fake_b, np.zeros((BATCH_SIZE, 1)))
+
+    d_weights_before = [w.copy() for w in d_alt.get_weights()]
+    g_weights_before = [w.copy() for w in g_alt.get_weights()]
+
+    z_b = tf.random.normal([BATCH_SIZE, LATENT_DIM], seed=SEED + 1)
+    g_loss_b = gan_model.train_on_batch(z_b, np.ones((BATCH_SIZE, 1)))
+
+    d_frozen_ok = all(np.allclose(a, b) for a, b in zip(d_weights_before, d_alt.get_weights()))
+    g_updated_ok = any(not np.allclose(a, b) for a, b in zip(g_weights_before, g_alt.get_weights()))
+    print(f"Проверка train_on_batch: d_loss={(d_loss_real + d_loss_fake):.3f}, g_loss={float(g_loss_b):.3f} | "
+          f"D заморожен={d_frozen_ok}, G обновлен={g_updated_ok}")
+
+
+verify_train_on_batch_alternative()
+
+
+# --- Основной универсальный цикл обучения на двух лентах GradientTape ---
+def train_gan(
+    name: str,
+    dataset: tf.data.Dataset,
+    loss_type: str = "bce",
+    epochs: int = BASE_EPOCHS,
+    latent_dim: int = LATENT_DIM,
+    batch_size: int = BATCH_SIZE,
+    lr_g: float = LR_DEFAULT,
+    lr_d: float = LR_DEFAULT,
+    beta1: float = BETA_1,
+    n_critic: int = 1,
+    g_steps: int = 1,
+    gen_kwargs: dict | None = None,
+    disc_kwargs: dict | None = None,
+    fixed_noise: tf.Tensor | None = None,
+    verbose: bool = True,
+) -> dict:
+    """Обучает пару (G, D) с раздельными лентами GradientTape и сохраняет снимки каждой эпохи."""
+    gen_kwargs = gen_kwargs or {}
+    disc_kwargs = disc_kwargs or {}
+    keras.utils.set_random_seed(SEED)
+
+    G = build_generator(latent_dim=latent_dim, **gen_kwargs)
+    D = build_discriminator(**disc_kwargs)
+    g_opt = keras.optimizers.Adam(lr_g, beta_1=beta1, beta_2=BETA_2)
+    d_opt = keras.optimizers.Adam(lr_d, beta_1=beta1, beta_2=BETA_2)
+
+    if fixed_noise is None:
+        fixed_noise = tf.random.normal([16, latent_dim], seed=SEED)
+
+    history = {
+        "epoch": [], "loss_D": [], "loss_G": [],
+        "prob_real": [], "prob_fake": [], "epoch_time_s": [],
+    }
+    snapshots = {}
+    weight_snapshots = {}
+    t_start = time.time()
+
+    @tf.function
+    def d_step(real_batch):
+        noise = tf.random.normal([tf.shape(real_batch)[0], latent_dim])
+        with tf.GradientTape() as d_tape:
+            # tf.stop_gradient гарантирует, что лента D не отслеживает веса генератора
+            fake_batch = tf.stop_gradient(G(noise, training=True))
+            real_logits = D(real_batch, training=True)
+            fake_logits = D(fake_batch, training=True)
+
+            if loss_type == "bce":
+                d_loss = (
+                    BCE_LOSS(tf.ones_like(real_logits) * 0.9, real_logits)
+                    + BCE_LOSS(tf.zeros_like(fake_logits), fake_logits)
+                )
+            elif loss_type == "lsgan":
+                d_loss = 0.5 * (
+                    MSE_LOSS(tf.ones_like(real_logits), real_logits)
+                    + MSE_LOSS(tf.zeros_like(fake_logits), fake_logits)
+                )
+            elif loss_type == "wgan":
+                d_loss = tf.reduce_mean(fake_logits) - tf.reduce_mean(real_logits)
+            elif loss_type == "wgangp":
+                eps = tf.random.uniform([tf.shape(real_batch)[0], 1, 1, 1], 0.0, 1.0)
+                interpolated = eps * real_batch + (1.0 - eps) * fake_batch
+                with tf.GradientTape() as gp_tape:
+                    gp_tape.watch(interpolated)
+                    gp_logits = D(interpolated, training=True)
+                grads = gp_tape.gradient(gp_logits, interpolated)
+                grad_norm = tf.sqrt(tf.reduce_sum(tf.square(grads), axis=[1, 2, 3]) + 1e-12)
+                gp = tf.reduce_mean((grad_norm - 1.0) ** 2)
+                d_loss = tf.reduce_mean(fake_logits) - tf.reduce_mean(real_logits) + 10.0 * gp
+            elif loss_type == "hinge":
+                d_loss = (
+                    tf.reduce_mean(tf.nn.relu(1.0 - real_logits))
+                    + tf.reduce_mean(tf.nn.relu(1.0 + fake_logits))
+                )
+            else:
+                raise ValueError(f"Неизвестный loss_type: {loss_type}")
+
+        d_grads = d_tape.gradient(d_loss, D.trainable_variables)
+        d_opt.apply_gradients(zip(d_grads, D.trainable_variables))
+
+        if loss_type == "wgan":
+            for var in D.trainable_variables:
+                var.assign(tf.clip_by_value(var, -0.01, 0.01))
+
+        p_real = tf.reduce_mean(tf.nn.sigmoid(real_logits))
+        p_fake = tf.reduce_mean(tf.nn.sigmoid(fake_logits))
+        return d_loss, p_real, p_fake
+
+    @tf.function
+    def g_step():
+        noise = tf.random.normal([batch_size, latent_dim])
+        with tf.GradientTape(watch_accessed_variables=False) as g_tape:
+            g_tape.watch([v.value for v in G.trainable_variables])
+            fake_batch = G(noise, training=True)
+            fake_logits = D(fake_batch, training=True)
+
+            if loss_type == "bce":
+                g_loss = BCE_LOSS(tf.ones_like(fake_logits), fake_logits)
+            elif loss_type == "lsgan":
+                g_loss = 0.5 * MSE_LOSS(tf.ones_like(fake_logits), fake_logits)
+            elif loss_type in ("wgan", "wgangp", "hinge"):
+                g_loss = -tf.reduce_mean(fake_logits)
+            else:
+                raise ValueError(f"Неизвестный loss_type: {loss_type}")
+
+        g_grads = g_tape.gradient(g_loss, G.trainable_variables)
+        g_opt.apply_gradients(zip(g_grads, G.trainable_variables))
+        return g_loss
+
+    n_batches = 4 if SMOKE else len(dataset)
+    for epoch in range(1, epochs + 1):
+        t0 = time.time()
+        d_vals, g_vals, pr_vals, pf_vals = [], [], [], []
+        for idx, real_batch in enumerate(dataset):
+            if idx >= n_batches:
+                break
+            for _ in range(n_critic):
+                d_val, pr, pf = d_step(real_batch)
+            for _ in range(g_steps):
+                g_val = g_step()
+            d_vals.append(float(d_val))
+            g_vals.append(float(g_val))
+            pr_vals.append(float(pr))
+            pf_vals.append(float(pf))
+
+        history["epoch"].append(epoch)
+        history["loss_D"].append(float(np.mean(d_vals)))
+        history["loss_G"].append(float(np.mean(g_vals)))
+        history["prob_real"].append(float(np.mean(pr_vals)))
+        history["prob_fake"].append(float(np.mean(pf_vals)))
+        history["epoch_time_s"].append(float(time.time() - t0))
+
+        # Снимок генерации из одного и того же fixed_noise после каждой эпохи
+        snapshots[epoch] = G(fixed_noise, training=False).numpy()
+        if epoch in {1, max(1, epochs // 4), max(1, epochs // 2), max(1, 3 * epochs // 4), epochs}:
+            weight_snapshots[epoch] = G.get_weights()
+
+        if verbose and (epoch == 1 or epoch % max(1, epochs // 4) == 0 or epoch == epochs):
+            print(
+                f"[{name}] эпоха {epoch:2d}/{epochs} | "
+                f"loss_D={history['loss_D'][-1]:+.3f} | loss_G={history['loss_G'][-1]:+.3f} | "
+                f"P(real)={history['prob_real'][-1]:.2f} P(fake)={history['prob_fake'][-1]:.2f} | "
+                f"{history['epoch_time_s'][-1]:.1f} c"
+            )
+
+    return {
+        "name": name,
+        "G": G,
+        "D": D,
+        "history": history,
+        "snapshots": snapshots,
+        "weight_snapshots": weight_snapshots,
+        "fixed_noise": fixed_noise,
+        "total_time_s": float(time.time() - t_start),
+    }
+
+
+# Фиксируем вектор шума ОДИН РАЗ до цикла обучения (п. 4 задания)
+FIXED_NOISE = tf.random.normal([16, LATENT_DIM], seed=SEED)
+print("FIXED_NOISE зафиксирован, форма:", FIXED_NOISE.shape)
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 6 ---
+# Обучение базовой модели DCGAN-BCE на стратифицированной обучающей выборке
+baseline = train_gan(
+    name="DCGAN-BCE",
+    dataset=ds_train,
+    loss_type="bce",
+    epochs=BASE_EPOCHS,
+    fixed_noise=FIXED_NOISE,
+    verbose=True,
+)
+hist_base = pd.DataFrame(baseline["history"])
+hist_base.to_csv(RESULTS_DIR / "history_dcgan_bce.csv", index=False)
+
+# Рис. 2. Динамика потерь и уверенности дискриминатора
+fig, axes = plt.subplots(1, 3, figsize=(16, 4.4))
+ep = hist_base["epoch"]
+
+axes[0].plot(ep, hist_base["loss_D"], marker="o", ms=4, lw=2.0, color="#C44E52", label="loss_D")
+axes[0].plot(ep, hist_base["loss_G"], marker="s", ms=4, lw=2.0, color="#4C72B0", label="loss_G")
+axes[0].axhline(2 * np.log(2), color="#C44E52", ls="--", lw=1.0, alpha=0.6, label=r"Нэш $2\ln 2 \approx 1.39$")
+axes[0].axhline(np.log(2), color="#4C72B0", ls="--", lw=1.0, alpha=0.6, label=r"Нэш $\ln 2 \approx 0.69$")
+axes[0].set_title("а) Состязательные потери (BCE)")
+axes[0].set_xlabel("Эпоха")
+axes[0].set_ylabel("Потеря")
+axes[0].legend(fontsize=8)
+
+axes[1].plot(ep, hist_base["prob_real"], marker="o", ms=4, lw=2.0, color="#55A868", label=r"$\sigma(D(x))$ (реальные)")
+axes[1].plot(ep, hist_base["prob_fake"], marker="s", ms=4, lw=2.0, color="#DD8452", label=r"$\sigma(D(G(z)))$ (фейки)")
+axes[1].axhline(0.5, color="gray", ls=":", lw=1.2, label="равновесие 0.5")
+axes[1].set_ylim(0.0, 1.0)
+axes[1].set_title("б) Средние вероятности дискриминатора")
+axes[1].set_xlabel("Эпоха")
+axes[1].set_ylabel("Вероятность")
+axes[1].legend(fontsize=8)
+
+axes[2].bar(ep, hist_base["epoch_time_s"], color="#8172B2", alpha=0.85)
+axes[2].set_title(f"в) Время эпохи (всего {baseline['total_time_s']/60:.2f} мин)")
+axes[2].set_xlabel("Эпоха")
+axes[2].set_ylabel("Секунды")
+
+plt.tight_layout(pad=1.5)
+save_plot("fig2_training_dynamics.png")
+plt.show()
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 7 ---
+def plot_grid(images: np.ndarray, n_rows: int, n_cols: int, title: str, ax) -> None:
+    """Отрисовывает сетку изображений n_rows x n_cols из диапазона [-1, 1]."""
+    rows = []
+    for r in range(n_rows):
+        row = np.concatenate([images[r * n_cols + c].squeeze() for c in range(n_cols)], axis=1)
+        rows.append(row)
+    grid = np.concatenate(rows, axis=0)
+    ax.imshow((grid + 1.0) / 2.0, cmap="gray", vmin=0.0, vmax=1.0)
+    ax.set_title(title)
+    ax.axis("off")
+
+
+# --- Обучение эталонного MNIST-CNN экстрактора (признаки 128-d для FID + вероятности 10 классов для IS) ---
+def build_mnist_evaluator():
+    inp = keras.Input(shape=(IMAGE_SIZE, IMAGE_SIZE, CHANNELS))
+    x = layers.Conv2D(32, 3, padding="same", activation="relu")(inp)
+    x = layers.MaxPooling2D()(x)
+    x = layers.Conv2D(64, 3, padding="same", activation="relu")(x)
+    x = layers.MaxPooling2D()(x)
+    x = layers.Flatten()(x)
+    feat = layers.Dense(128, activation="relu", name="features_128")(x)
+    x = layers.Dropout(0.3)(feat)
+    probs = layers.Dense(10, activation="softmax", name="probs_10")(x)
+
+    clf = keras.Model(inp, probs, name="mnist_evaluator")
+    clf.compile(
+        optimizer=keras.optimizers.Adam(1e-3),
+        loss="sparse_categorical_crossentropy",
+        metrics=["accuracy"],
+    )
+    feat_probs = keras.Model(inp, [feat, probs], name="mnist_feat_probs")
+    return clf, feat_probs
+
+
+eval_clf, eval_extractor = build_mnist_evaluator()
+eval_clf.fit(
+    X_train, y_train,
+    epochs=2 if SMOKE else 5,
+    batch_size=128,
+    validation_data=(X_test, y_test),
+    verbose=0,
+)
+test_loss, test_acc = eval_clf.evaluate(X_test, y_test, verbose=0)
+print(f"Эталонный MNIST-CNN обучен. Точность на отложенном тесте (2 560 цифр): {test_acc:.4f}")
+
+
+def compute_inception_score(probs: np.ndarray, splits: int = 5) -> tuple[float, float]:
+    """Вычисляет Inception Score (mean, std) по вероятностям 10 классов."""
+    scores = []
+    for part in np.array_split(probs, splits):
+        p_y = part.mean(axis=0, keepdims=True)
+        kl = np.sum(part * (np.log(part + 1e-10) - np.log(p_y + 1e-10)), axis=1)
+        scores.append(float(np.exp(np.mean(kl))))
+    return float(np.mean(scores)), float(np.std(scores))
+
+
+def compute_fid(feats_real: np.ndarray, feats_fake: np.ndarray, eps: float = 1e-6) -> float:
+    """Вычисляет Frechet Inception Distance (FID) с регуляризацией ковариаций."""
+    mu_r, mu_f = feats_real.mean(axis=0), feats_fake.mean(axis=0)
+    sigma_r = np.cov(feats_real, rowvar=False) + eps * np.eye(feats_real.shape[1])
+    sigma_f = np.cov(feats_fake, rowvar=False) + eps * np.eye(feats_fake.shape[1])
+
+    covmean = linalg.sqrtm(sigma_r @ sigma_f)
+    if np.iscomplexobj(covmean):
+        covmean = covmean.real
+    diff = mu_r - mu_f
+    fid = float(diff @ diff + np.trace(sigma_r + sigma_f - 2.0 * covmean))
+    return max(0.0, fid)
+
+
+N_EVAL = 256 if SMOKE else 1024
+REAL_FEATS_EVAL, REAL_PROBS_EVAL = eval_extractor.predict(X_test[:N_EVAL], batch_size=256, verbose=0)
+real_is_mean, real_is_std = compute_inception_score(REAL_PROBS_EVAL)
+real_self_fid = compute_fid(REAL_FEATS_EVAL[: N_EVAL // 2], REAL_FEATS_EVAL[N_EVAL // 2 :])
+print(f"Ориентир на реальном тесте: IS = {real_is_mean:.2f} +/- {real_is_std:.2f} | split-FID = {real_self_fid:.2f}")
+
+
+def evaluate_samples(images: np.ndarray) -> dict:
+    """Считает FID, IS, уверенность классификатора, энтропию и попарное разнообразие."""
+    feats, probs = eval_extractor.predict(images, batch_size=256, verbose=0)
+    fid = compute_fid(REAL_FEATS_EVAL, feats)
+    is_mean, is_std = compute_inception_score(probs)
+    conf = float(probs.max(axis=1).mean())
+    entropy = float(-(probs * np.log(probs + 1e-10)).sum(axis=1).mean())
+    pred_hist = np.bincount(probs.argmax(axis=1), minlength=10)
+
+    k = min(160, len(images))
+    flat = images[:k].reshape(k, -1)
+    diversity = float(np.mean(np.linalg.norm(flat[:, None] - flat[None, :], axis=2)) / np.sqrt(flat.shape[1]))
+    return {
+        "fid": fid,
+        "is_mean": is_mean,
+        "is_std": is_std,
+        "confidence": conf,
+        "entropy": entropy,
+        "diversity": diversity,
+        "pred_hist": pred_hist,
+        "fake": images,
+    }
+
+
+def evaluate_generator(G: keras.Model, latent_dim: int = LATENT_DIM, n: int = N_EVAL) -> dict:
+    """Генерирует n изображений из стандартного нормального шума и оценивает качество."""
+    noise = tf.random.normal([n, latent_dim], seed=123)
+    fake = G.predict(noise, batch_size=256, verbose=0)
+    return evaluate_samples(fake)
+
+
+q_base = evaluate_generator(baseline["G"])
+print(
+    f"Базовый DCGAN-BCE: FID={q_base['fid']:.2f} | "
+    f"IS={q_base['is_mean']:.2f}+/-{q_base['is_std']:.2f} | "
+    f"Уверенность={q_base['confidence']:.3f} | Разнообразие={q_base['diversity']:.3f}"
+)
+
+# Динамика FID и IS базовой модели по ключевым эпохам
+epoch_metric_rows = []
+g_probe = build_generator(latent_dim=LATENT_DIM)
+for ep_num, w_snap in sorted(baseline["weight_snapshots"].items()):
+    g_probe.set_weights(w_snap)
+    q_ep = evaluate_generator(g_probe)
+    epoch_metric_rows.append({
+        "Эпоха": ep_num,
+        "FID": round(q_ep["fid"], 2),
+        "IS": round(q_ep["is_mean"], 3),
+        "Уверенность": round(q_ep["confidence"], 3),
+        "Разнообразие": round(q_ep["diversity"], 3),
+    })
+df_epoch_metrics = pd.DataFrame(epoch_metric_rows)
+df_epoch_metrics.to_csv(RESULTS_DIR / "dcgan_epoch_metrics.csv", index=False)
+display(df_epoch_metrics)
+
+# Рис. 3. Эволюция генерации на фиксированном шуме с метриками FID и IS по эпохам
+ep_lookup = df_epoch_metrics.set_index("Эпоха")
+selected_epochs = sorted(baseline["weight_snapshots"].keys())
+fig, axes = plt.subplots(1, len(selected_epochs), figsize=(3.3 * len(selected_epochs), 3.9))
+for ax, ep_num in zip(np.atleast_1d(axes), selected_epochs):
+    row_ep = ep_lookup.loc[ep_num]
+    plot_grid(
+        baseline["snapshots"][ep_num], 4, 4,
+        f"Эпоха {ep_num}\nFID={row_ep['FID']:.1f} | IS={row_ep['IS']:.2f}", ax
+    )
+plt.suptitle("Эволюция генерации из одного и того же фиксированного вектора шума (DCGAN-BCE)", y=1.03, fontsize=12)
+plt.tight_layout(pad=1.0)
+save_plot("fig3_samples_evolution.png")
+plt.show()
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 8 ---
+# Рис. 4. Комплексное сравнение распределений реальных и сгенерированных изображений
+fake_base = q_base["fake"]
+real_ref = X_test[:N_EVAL]
+
+fig, axes = plt.subplots(2, 3, figsize=(16, 8.2))
+plot_grid(real_ref[:100], 10, 10, "а) Реальные цифры (отложенный тест)", axes[0, 0])
+plot_grid(fake_base[:100], 10, 10, "б) Сгенерированные (DCGAN-BCE)", axes[0, 1])
+
+# в) Гистограммы яркости пикселей [-1, 1] и средней яркости картинки
+axes[0, 2].hist(real_ref.ravel(), bins=45, density=True, alpha=0.55, color="#4C72B0", label="реальные пиксели")
+axes[0, 2].hist(fake_base.ravel(), bins=45, density=True, alpha=0.55, color="#C44E52", label="фейк-пиксели")
+axes[0, 2].set_title("в) Гистограмма яркости пикселей [-1, 1]")
+axes[0, 2].set_xlabel("Яркость")
+axes[0, 2].set_ylabel("Плотность")
+axes[0, 2].legend(fontsize=8)
+
+# г) Карта попиксельного среднего реальных vs сгенерированных + распределение средней яркости
+real_mean_map = real_ref.mean(axis=0).squeeze()
+fake_mean_map = fake_base.mean(axis=0).squeeze()
+vmin = min(real_mean_map.min(), fake_mean_map.min())
+vmax = max(real_mean_map.max(), fake_mean_map.max())
+
+axes[1, 0].imshow(real_mean_map, cmap="inferno", vmin=vmin, vmax=vmax)
+axes[1, 0].set_title("г) Попиксельное среднее (реальные)")
+axes[1, 0].axis("off")
+
+axes[1, 1].imshow(fake_mean_map, cmap="inferno", vmin=vmin, vmax=vmax)
+axes[1, 1].set_title("д) Попиксельное среднее (DCGAN-BCE)")
+axes[1, 1].axis("off")
+
+# е) Распределение средней яркости отдельной картинки (проверка толщины штриха и фона)
+real_img_means = real_ref.mean(axis=(1, 2, 3))
+fake_img_means = fake_base.mean(axis=(1, 2, 3))
+axes[1, 2].hist(real_img_means, bins=25, density=True, alpha=0.55, color="#4C72B0", label="реальные")
+axes[1, 2].hist(fake_img_means, bins=25, density=True, alpha=0.55, color="#C44E52", label="сгенерированные")
+axes[1, 2].axvline(real_img_means.mean(), color="#4C72B0", ls="--", lw=1.5)
+axes[1, 2].axvline(fake_img_means.mean(), color="#C44E52", ls="--", lw=1.5)
+axes[1, 2].set_title("е) Распределение средней яркости по картинкам")
+axes[1, 2].set_xlabel("Средняя яркость кадра")
+axes[1, 2].set_ylabel("Плотность")
+axes[1, 2].legend(fontsize=8)
+
+plt.tight_layout(pad=1.4)
+save_plot("fig4_real_vs_fake.png")
+plt.show()
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 9 ---
+# ============================================================================
+# 5.1. Архитектурные эксперименты (единый протокол: ds_exp, равное число эпох)
+# ============================================================================
+arch_specs = [
+    ("baseline (Leaky+BN+Drop0.3)", {}),
+    ("G: ReLU", {"gen_kwargs": {"act": "relu"}}),
+    ("G: ELU", {"gen_kwargs": {"act": "elu"}}),
+    ("G: Swish", {"gen_kwargs": {"act": "swish"}}),
+    ("G: без BatchNorm", {"gen_kwargs": {"use_bn": False}}),
+    ("D: без Dropout", {"disc_kwargs": {"dropout": 0.0}}),
+    ("2 слоя D + фильтры x0.5", {"gen_kwargs": {"base_filters": 64}, "disc_kwargs": {"n_conv": 2, "base_filters": 16}}),
+]
+if SMOKE:
+    arch_specs = arch_specs[:3]
+
+arch_rows, arch_runs = [], {}
+for label, kw in arch_specs:
+    res = train_gan(label, dataset=ds_exp, loss_type="bce", epochs=ABL_EPOCHS, verbose=False, **kw)
+    q = evaluate_generator(res["G"])
+    arch_runs[label] = (res, q)
+    arch_rows.append({
+        "Конфигурация": label,
+        "FID": round(q["fid"], 2),
+        "IS": round(q["is_mean"], 3),
+        "Уверенность": round(q["confidence"], 3),
+        "Разнообразие": round(q["diversity"], 3),
+        "Время, с": round(res["total_time_s"], 1),
+    })
+    print(f"[5.1] {label:28s} | FID={q['fid']:6.2f} | IS={q['is_mean']:.2f} | Conf={q['confidence']:.3f}")
+
+df_arch = pd.DataFrame(arch_rows).sort_values("FID").reset_index(drop=True)
+df_arch.to_csv(RESULTS_DIR / "architecture_experiments.csv", index=False)
+display(df_arch.style.highlight_min(subset=["FID"], color="#D5F5E3").highlight_max(subset=["IS", "Уверенность"], color="#D5F5E3"))
+
+# Рис. 5. Сравнение архитектур: FID, IS и образцы генерации
+fig = plt.figure(figsize=(16, 4.8 + 2.4))
+gs = fig.add_gridspec(2, max(2, len(arch_runs)), height_ratios=[1.1, 1.0])
+
+ax_fid = fig.add_subplot(gs[0, : max(1, len(arch_runs) // 2)])
+ax_is = fig.add_subplot(gs[0, max(1, len(arch_runs) // 2) :])
+
+colors_a = ["#4C72B0" if "baseline" in c else "#55A868" if i == 0 else "#DD8452"
+            for i, c in enumerate(df_arch["Конфигурация"])]
+ax_fid.barh(df_arch["Конфигурация"], df_arch["FID"], color=colors_a)
+for i, v in enumerate(df_arch["FID"]):
+    ax_fid.text(v + 0.5, i, f"{v:.1f}", va="center", fontsize=8)
+ax_fid.invert_yaxis()
+ax_fid.set_title("а) Влияние архитектуры на FID (ниже --- лучше)")
+ax_fid.set_xlabel("FID")
+
+ax_is.barh(df_arch["Конфигурация"], df_arch["IS"], color=colors_a)
+for i, v in enumerate(df_arch["IS"]):
+    ax_is.text(v + 0.05, i, f"{v:.2f}", va="center", fontsize=8)
+ax_is.invert_yaxis()
+ax_is.set_yticks([])
+ax_is.set_title("б) Влияние архитектуры на MNIST Inception Score (выше --- лучше)")
+ax_is.set_xlabel("IS")
+
+for col_idx, label in enumerate(df_arch["Конфигурация"]):
+    ax_img = fig.add_subplot(gs[1, col_idx])
+    res_item, q_item = arch_runs[label]
+    short_name = label.replace(" (Leaky+BN+Drop0.3)", "").replace("2 слоя D + фильтры x0.5", "2сл./x0.5")
+    short_title = f"{short_name}\nFID={q_item['fid']:.1f}"
+    plot_grid(res_item["snapshots"][ABL_EPOCHS][:9], 3, 3, short_title, ax_img)
+
+plt.tight_layout(pad=1.2)
+save_plot("fig5_architecture_experiments.png")
+plt.show()
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 10 ---
+# ============================================================================
+# 5.2. Сравнение 5 функций потерь в абсолютно равных условиях (ds_exp, LOSS_EPOCHS)
+# ============================================================================
+# Важно: для WGAN-GP отключаем Dropout в критике (dropout=0.0), чтобы не вносить шум в ||grad D||!
+loss_specs = [
+    ("DCGAN-BCE", "bce", {"n_critic": 1, "disc_kwargs": {"dropout": 0.3}}),
+    ("LSGAN (MSE)", "lsgan", {"n_critic": 1, "disc_kwargs": {"dropout": 0.3}}),
+    ("WGAN-clip", "wgan", {"n_critic": 3, "disc_kwargs": {"dropout": 0.0}}),
+    ("WGAN-GP", "wgangp", {"n_critic": 3, "disc_kwargs": {"dropout": 0.0}}),
+    ("Hinge", "hinge", {"n_critic": 1, "disc_kwargs": {"dropout": 0.3}}),
+]
+if SMOKE:
+    loss_specs = loss_specs[:3]
+
+loss_rows, loss_runs = [], {}
+for name, ltype, kw in loss_specs:
+    res = train_gan(
+        name, dataset=ds_exp, loss_type=ltype, epochs=LOSS_EPOCHS,
+        fixed_noise=FIXED_NOISE, verbose=True, **kw
+    )
+    q = evaluate_generator(res["G"])
+    loss_runs[name] = (res, q)
+    loss_rows.append({
+        "Функция потерь": name,
+        "FID": round(q["fid"], 2),
+        "IS": round(q["is_mean"], 3),
+        "IS std": round(q["is_std"], 3),
+        "Уверенность": round(q["confidence"], 3),
+        "Энтропия": round(q["entropy"], 3),
+        "Разнообразие": round(q["diversity"], 3),
+        "Время, с": round(res["total_time_s"], 1),
+    })
+    pd.DataFrame(res["history"]).to_csv(RESULTS_DIR / f"history_{ltype}.csv", index=False)
+
+df_losses = pd.DataFrame(loss_rows).sort_values("FID").reset_index(drop=True)
+df_losses.to_csv(RESULTS_DIR / "loss_experiments.csv", index=False)
+display(df_losses.style.highlight_min(subset=["FID", "Энтропия"], color="#D5F5E3").highlight_max(subset=["IS", "Уверенность"], color="#D5F5E3"))
+
+# Рис. 6. Сравнение функций потерь: динамика потерь, сгенерированные цифры и метрики FID/IS
+fig = plt.figure(figsize=(16, 8.8))
+n_l = len(loss_specs)
+gs = fig.add_gridspec(3, n_l, height_ratios=[1.0, 1.0, 1.05])
+
+for j, (name, _, _) in enumerate(loss_specs):
+    res, q = loss_runs[name]
+    h = pd.DataFrame(res["history"])
+
+    ax_top = fig.add_subplot(gs[0, j])
+    ax_top.plot(h["epoch"], h["loss_D"], lw=1.8, color="#C44E52", label="loss_D")
+    ax_top.plot(h["epoch"], h["loss_G"], lw=1.8, color="#4C72B0", label="loss_G")
+    ax_top.set_title(name)
+    ax_top.set_xlabel("Эпоха")
+    if j == 0:
+        ax_top.set_ylabel("Потеря")
+        ax_top.legend(fontsize=8)
+
+    ax_mid = fig.add_subplot(gs[1, j])
+    plot_grid(res["snapshots"][LOSS_EPOCHS], 4, 4, f"FID={q['fid']:.1f} | IS={q['is_mean']:.2f}", ax_mid)
+
+ax_b1 = fig.add_subplot(gs[2, : max(1, n_l // 2)])
+ax_b2 = fig.add_subplot(gs[2, max(1, n_l // 2) :])
+c_bar = ["#55A868" if i == 0 else "#4C72B0" for i in range(len(df_losses))]
+
+ax_b1.bar(df_losses["Функция потерь"], df_losses["FID"], color=c_bar)
+for i, v in enumerate(df_losses["FID"]):
+    ax_b1.text(i, v + 0.5, f"{v:.1f}", ha="center", fontsize=8)
+ax_b1.set_title("Сравнение FID (ниже --- лучше)")
+ax_b1.set_ylabel("FID")
+ax_b1.tick_params(axis="x", rotation=12)
+
+ax_b2.bar(df_losses["Функция потерь"], df_losses["IS"], yerr=df_losses["IS std"], capsize=4, color=c_bar)
+for i, v in enumerate(df_losses["IS"]):
+    ax_b2.text(i, v + 0.15, f"{v:.2f}", ha="center", fontsize=8)
+ax_b2.set_title("Сравнение MNIST Inception Score (выше --- лучше)")
+ax_b2.set_ylabel("IS (1..10)")
+ax_b2.tick_params(axis="x", rotation=12)
+
+plt.tight_layout(pad=1.2)
+save_plot("fig6_loss_functions_comparison.png")
+plt.show()
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 11 ---
+# ============================================================================
+# 5.3. Варьирование гиперпараметров (latent_dim, batch_size, раздельные lr, G:D)
+# ============================================================================
+ds_exp_bs64 = make_dataset(X_exp, batch_size=64)
+
+hp_specs = [
+    ("baseline (z=100, bs=128, 1:1)", ds_exp, {}),
+    ("latent_dim = 16", ds_exp, {"latent_dim": 16}),
+    ("latent_dim = 256", ds_exp, {"latent_dim": 256}),
+    ("batch_size = 64", ds_exp_bs64, {"batch_size": 64}),
+    ("TTUR (lr_G=1e-4, lr_D=4e-4)", ds_exp, {"lr_g": 1e-4, "lr_d": 4e-4}),
+    ("high lr (lr=1e-3)", ds_exp, {"lr_g": 1e-3, "lr_d": 1e-3}),
+    ("steps G:D = 2:1", ds_exp, {"g_steps": 2, "n_critic": 1}),
+    ("steps D:G = 2:1 (1:2)", ds_exp, {"g_steps": 1, "n_critic": 2}),
+]
+if SMOKE:
+    hp_specs = hp_specs[:3]
+
+hp_rows, hp_runs = [], {}
+for label, ds_cur, kw in hp_specs:
+    res = train_gan(label, dataset=ds_cur, loss_type="bce", epochs=ABL_EPOCHS, verbose=False, **kw)
+    q = evaluate_generator(res["G"], latent_dim=kw.get("latent_dim", LATENT_DIM))
+    hp_runs[label] = (res, q)
+    hp_rows.append({
+        "Гиперпараметр": label,
+        "FID": round(q["fid"], 2),
+        "IS": round(q["is_mean"], 3),
+        "Уверенность": round(q["confidence"], 3),
+        "Разнообразие": round(q["diversity"], 3),
+        "Время, с": round(res["total_time_s"], 1),
+    })
+    print(f"[5.3] {label:30s} | FID={q['fid']:6.2f} | IS={q['is_mean']:.2f} | Conf={q['confidence']:.3f}")
+
+df_hp = pd.DataFrame(hp_rows).sort_values("FID").reset_index(drop=True)
+df_hp.to_csv(RESULTS_DIR / "hyperparameter_experiments.csv", index=False)
+display(df_hp.style.highlight_min(subset=["FID"], color="#D5F5E3").highlight_max(subset=["IS", "Уверенность"], color="#D5F5E3"))
+
+# Рис. 7. Абляция гиперпараметров
+fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
+c_hp = ["#4C72B0" if "baseline" in lbl else ("#55A868" if i == 0 else "#DD8452")
+        for i, lbl in enumerate(df_hp["Гиперпараметр"])]
+
+axes[0].barh(df_hp["Гиперпараметр"], df_hp["FID"], color=c_hp)
+for i, v in enumerate(df_hp["FID"]):
+    axes[0].text(v + 0.5, i, f"{v:.1f}", va="center", fontsize=8)
+axes[0].invert_yaxis()
+axes[0].set_title("а) FID (ниже --- лучше)")
+axes[0].set_xlabel("FID")
+
+axes[1].barh(df_hp["Гиперпараметр"], df_hp["IS"], color=c_hp)
+for i, v in enumerate(df_hp["IS"]):
+    axes[1].text(v + 0.05, i, f"{v:.2f}", va="center", fontsize=8)
+axes[1].invert_yaxis()
+axes[1].set_yticks([])
+axes[1].set_title("б) MNIST Inception Score (выше --- лучше)")
+axes[1].set_xlabel("IS")
+
+axes[2].barh(df_hp["Гиперпараметр"], df_hp["Разнообразие"], color="#8172B2")
+for i, v in enumerate(df_hp["Разнообразие"]):
+    axes[2].text(v + 0.005, i, f"{v:.3f}", va="center", fontsize=8)
+axes[2].invert_yaxis()
+axes[2].set_yticks([])
+axes[2].set_title("в) Разнообразие (попарное L2-расстояние)")
+axes[2].set_xlabel("Разнообразие")
+
+plt.tight_layout(pad=1.4)
+save_plot("fig7_hyperparameters_ablation.png")
+plt.show()
+\end{CodeListing}
+
+\begin{CodeListing}
+# --- Блок кода 12 ---
+# Рис. 8. Плавная интерполяция в латентном пространстве лучшего генератора и охват классов
+# Выбираем лучшую модель по FID среди базовой (16 эпох) и серии потерь
+candidates = [(f"DCGAN-BCE ({BASE_EPOCHS} эп.)", baseline, q_base)] + [(n, r, q) for n, (r, q) in loss_runs.items()]
+best_label, best_run, best_q = min(candidates, key=lambda item: item[2]["fid"])
+best_G = best_run["G"]
+
+# Линейная интерполяция z(alpha) = (1 - alpha)*z_1 + alpha*z_2 для 5 пар точек
+n_pairs, n_steps = 5, 10
+alphas = np.linspace(0.0, 1.0, n_steps)
+rng_lat = tf.random.normal([n_pairs * 2, LATENT_DIM], seed=SEED + 7).numpy()
+interp_rows = []
+for p in range(n_pairs):
+    z1, z2 = rng_lat[2 * p], rng_lat[2 * p + 1]
+    z_seq = np.array([(1.0 - a) * z1 + a * z2 for a in alphas], dtype="float32")
+    imgs_seq = best_G.predict(z_seq, verbose=0)
+    interp_rows.append(np.concatenate([imgs_seq[k].squeeze() for k in range(n_steps)], axis=1))
+interp_grid = np.concatenate(interp_rows, axis=0)
+
+fig, axes = plt.subplots(1, 2, figsize=(15, 4.6), gridspec_kw={"width_ratios": [1.55, 1.0]})
+axes[0].imshow((interp_grid + 1.0) / 2.0, cmap="gray", vmin=0.0, vmax=1.0)
+axes[0].set_title(f"а) Интерполяция z(alpha) = (1-alpha)z_1 + alphaz_2 ({best_label})")
+axes[0].set_xticks(np.linspace(16, n_steps * 32 - 16, n_steps))
+axes[0].set_xticklabels([f"{a:.1f}" for a in alphas])
+axes[0].set_xlabel("Коэффициент смешивания alpha")
+axes[0].set_yticks([])
+
+w = 0.38
+real_hist = np.bincount(y_test[:N_EVAL], minlength=10) / N_EVAL
+fake_hist = best_q["pred_hist"] / best_q["pred_hist"].sum()
+axes[1].bar(np.arange(10) - w / 2, real_hist, width=w, color="#4C72B0", label="реальные (тест)")
+axes[1].bar(np.arange(10) + w / 2, fake_hist, width=w, color="#DD8452", label=f"сгенерированные ({best_label})")
+axes[1].set_title("б) Покрытие всех 10 цифр (отсутствие Mode Collapse)")
+axes[1].set_xlabel("Цифра")
+axes[1].set_ylabel("Доля выборки")
+axes[1].set_xticks(range(10))
+axes[1].legend(fontsize=8)
+
+plt.tight_layout(pad=1.4)
+save_plot("fig8_latent_interpolation.png")
+plt.show()
+
+# Сохранение единой итоговой таблицы всех экспериментов
+df_summary = pd.concat([
+    pd.DataFrame([{
+        "Группа": "Базовая модель", "Модель": f"DCGAN-BCE ({BASE_EPOCHS} эп.)",
+        "FID": round(q_base["fid"], 2), "IS": round(q_base["is_mean"], 3),
+        "Уверенность": round(q_base["confidence"], 3), "Разнообразие": round(q_base["diversity"], 3),
+        "Время, с": round(baseline["total_time_s"], 1),
+    }]),
+    df_arch.rename(columns={"Конфигурация": "Модель"}).assign(Группа="5.1 Архитектура"),
+    df_losses.rename(columns={"Функция потерь": "Модель"}).assign(Группа="5.2 Функции потерь"),
+    df_hp.rename(columns={"Гиперпараметр": "Модель"}).assign(Группа="5.3 Гиперпараметры"),
+], ignore_index=True)
+df_summary.to_csv(RESULTS_DIR / "final_summary.csv", index=False)
+print(f"Лучшая модель: {best_label} | FID={best_q['fid']:.2f} | IS={best_q['is_mean']:.2f}")
+\end{CodeListing}
+
+% ==============================================================================
+% 6. СКРИНШОТЫ ВЫПОЛНЕНИЯ ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Скриншоты выполнения индивидуального задания}
+
+На рисунке 1 представлены результаты загрузки и предобработки стратифицированной выборки MNIST ($15\,360$ обучающих и $2\,560$ тестовых изображений): примеры цифр $32\times32$, бимодальная гистограмма яркости пикселей в диапазоне $[-1, 1]$ и сопоставление активаций $\tanh(z)$ и $\sigma(z)$ с их производными.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig1_dataset_eda.png}
+    \caption{Предобработка данных MNIST и сравнение производных tanh и sigmoid}
+    \label{fig:eda}
+\end{figure}
+
+На рисунке 2 показана динамика обучения базовой модели \texttt{DCGAN-BCE} в течение 20 эпох (суммарное время 6.30 мин на CPU). К концу обучения потери стабилизируются вблизи теоретического равновесия Нэша ($\mathcal{L}_D = 1.260$, $\mathcal{L}_G = 0.993$), а средние вероятности дискриминатора сходятся к $\sigma(D(x)) = 0.51$ и $\sigma(D(G(z))) = 0.40$ без затухания градиентов.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig2_training_dynamics.png}
+    \caption{Динамика состязательных потерь и уверенности дискриминатора DCGAN-BCE}
+    \label{fig:dynamics}
+\end{figure}
+
+В таблице 1 сведены значения метрик базовой модели на ключевых эпохах (эталонный классификатор MNIST-CNN достиг точности $98.44\%$ на отложенном тесте; ориентир на реальных цифрах: $\mathrm{IS} = 9.28$, $\text{split-FID} = 6.32$). На рисунке 3 наглядно проиллюстрирована эволюция генерации из одного и того же фиксированного вектора шума: от случайных штрихов на 1-й эпохе ($\mathrm{FID} = 345.94$, $\mathrm{IS} = 1.18$) до чётких рукописных цифр на 20-й эпохе ($\mathrm{FID} = 40.87$, $\mathrm{IS} = 5.52$).
+
+\begin{table}[H]
+    \caption{Динамика метрик качества базовой модели DCGAN-BCE по эпохам}
+    \label{tab:epochs}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{@{}ccccc@{}}
+        \toprule
+        \textbf{Эпоха} & \textbf{FID} $\downarrow$ & \textbf{IS} $\uparrow$ & \textbf{Уверенность} $\uparrow$ & \textbf{Разнообразие} $\uparrow$ \\
+        \midrule
+        1 & 345.94 & 1.183 & 0.410 & 0.229 \\
+        5 & 112.95 & 3.692 & 0.736 & 0.635 \\
+        10 & 93.88 & 4.019 & 0.733 & 0.684 \\
+        15 & 50.31 & 5.272 & 0.794 & 0.683 \\
+        \textbf{20} & \textbf{40.87} & 5.522 & 0.796 & 0.673 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig3_samples_evolution.png}
+    \caption{Эволюция генерации на фиксированном векторе шума (эпохи 1--20)}
+    \label{fig:evolution}
+\end{figure}
+
+На рисунке 4 сопоставлены распределения реальных тестовых цифр и сгенерированных образцов \texttt{DCGAN-BCE}: сетки $10\times10$, гистограммы яркости отдельных пикселей, распределение средней яркости кадра и карты попиксельного среднего $32\times32$. Сгенерированные карты и гистограммы воспроизводят бимодальную структуру оригинала без смещения центра и без «призрачных» артефактов.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig4_real_vs_fake.png}
+    \caption{Сравнение распределений реальных и сгенерированных изображений}
+    \label{fig:real_vs_fake}
+\end{figure}
+
+Результаты серии архитектурных экспериментов (на едином протоколе: $6\,400$ изображений, 8 эпох) представлены в таблице 2 и на рисунке 5. Лучшей по метрике FID стала конфигурация \texttt{G: ELU} ($\mathrm{FID} = 106.17$, $\mathrm{IS} = 3.86$) за счёт гладкого ненулевого градиента при отрицательных аргументах. Удаление \texttt{BatchNormalization} из генератора ухудшило качество до $\mathrm{FID} = 199.25$, а замена \texttt{LeakyReLU} на обычную \texttt{ReLU} вызвала частичное схлопывание мод (\emph{mode collapse}): разнообразие упало вдвое, что чётко зафиксировали $\mathrm{FID}$ и $\mathrm{IS}$.
+
+\begin{table}[H]
+    \caption{Сравнение архитектурных модификаций DCGAN (единый протокол, 8 эпох)}
+    \label{tab:arch}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{@{}lccccc@{}}
+        \toprule
+        \textbf{Конфигурация} & \textbf{FID} $\downarrow$ & \textbf{IS} $\uparrow$ & \textbf{Уверенность} $\uparrow$ & \textbf{Разнообразие} $\uparrow$ & \textbf{Время, с} \\
+        \midrule
+        \textbf{G: ELU} & \textbf{106.17} & 3.857 & 0.729 & 0.653 & 46.7 \\
+        D: без Dropout & 157.54 & 3.321 & 0.716 & 0.655 & 43.2 \\
+        baseline (Leaky+BN+Drop0.3) & 160.33 & 2.924 & 0.699 & 0.613 & 42.6 \\
+        G: без BatchNorm & 199.25 & 2.524 & 0.671 & 0.526 & 35.6 \\
+        2 слоя D + фильтры x0.5 & 204.52 & 2.400 & 0.654 & 0.403 & 23.4 \\
+        G: Swish & 204.98 & 2.588 & 0.672 & 0.525 & 45.4 \\
+        G: ReLU & 299.24 & 1.821 & 0.769 & 0.344 & 44.1 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig5_architecture_experiments.png}
+    \caption{Влияние архитектурных изменений на FID, IS и генерируемые образцы}
+    \label{fig:arch}
+\end{figure}
+
+В таблице 3 и на рисунке 6 приведено сопоставление пяти функций потерь в абсолютно равных условиях (по 12 эпох на $6\,400$ изображениях; в критике WGAN-GP и WGAN-clip отключён \texttt{Dropout}). Лучший результат показала модификация \texttt{WGAN-GP} ($\mathrm{FID} = 66.49$, $\mathrm{IS} = 4.62$): градиентный штраф обеспечил плавную сходимость и чёткие цифры, существенно превзойдя \texttt{DCGAN-BCE} ($\mathrm{FID} = 92.01$) и грубый клиппинг весов \texttt{WGAN-clip} ($\mathrm{FID} = 214.39$).
+
+\begin{table}[H]
+    \caption{Сравнение пяти функций потерь при равном числе эпох (12 эпох)}
+    \label{tab:losses}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{@{}lcccccc@{}}
+        \toprule
+        \textbf{Функция потерь} & \textbf{FID} $\downarrow$ & \textbf{IS} $\uparrow$ & \textbf{Уверенность} $\uparrow$ & \textbf{Энтропия} $\downarrow$ & \textbf{Разнообразие} $\uparrow$ & \textbf{Время, с} \\
+        \midrule
+        \textbf{WGAN-GP} & \textbf{66.49} & 4.624 & 0.751 & 0.693 & 0.637 & 152.4 \\
+        DCGAN-BCE & 92.01 & 4.138 & 0.750 & 0.699 & 0.659 & 65.1 \\
+        LSGAN (MSE) & 103.43 & 4.119 & 0.747 & 0.709 & 0.657 & 90.2 \\
+        Hinge & 167.09 & 3.043 & 0.812 & 0.510 & 0.606 & 64.7 \\
+        WGAN-clip & 214.39 & 2.405 & 0.645 & 1.041 & 0.446 & 114.3 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig6_loss_functions_comparison.png}
+    \caption{Сравнение динамики потерь, образцов и метрик для пяти функций потерь}
+    \label{fig:losses}
+\end{figure}
+
+В таблице 4 и на рисунке 7 сведены результаты варьирования гиперпараметров (\texttt{latent\_dim}, \texttt{batch\_size}, раздельные шаги обучения \texttt{TTUR}, повышенный шаг $10^{-3}$ и соотношения шагов $G:D$). Наилучшую сходимость на коротком бюджете обеспечил вариант \texttt{high lr (lr=1e-3)} ($\mathrm{FID} = 86.48$, $\mathrm{IS} = 4.41$). Уменьшение размера батча до 64 и латентной размерности до 16 также ускорили сходимость, тогда как при \texttt{TTUR} ($\mathrm{lr}_D = 4\,\mathrm{lr}_G$) дискриминатор подавил генератор за 8 эпох.
+
+\begin{table}[H]
+    \caption{Абляционное исследование гиперпараметров DCGAN (8 эпох)}
+    \label{tab:hp}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{@{}lccccc@{}}
+        \toprule
+        \textbf{Гиперпараметр} & \textbf{FID} $\downarrow$ & \textbf{IS} $\uparrow$ & \textbf{Уверенность} $\uparrow$ & \textbf{Разнообразие} $\uparrow$ & \textbf{Время, с} \\
+        \midrule
+        \textbf{high lr (lr=1e-3)} & \textbf{86.48} & 4.406 & 0.759 & 0.666 & 68.7 \\
+        latent\_dim = 16 & 110.47 & 3.623 & 0.693 & 0.634 & 49.8 \\
+        batch\_size = 64 & 112.30 & 3.671 & 0.738 & 0.656 & 54.4 \\
+        baseline (z=100, bs=128, 1:1) & 147.51 & 3.425 & 0.694 & 0.575 & 66.0 \\
+        steps D:G = 2:1 (1:2) & 181.12 & 2.900 & 0.649 & 0.515 & 96.7 \\
+        latent\_dim = 256 & 218.01 & 2.173 & 0.759 & 0.513 & 49.9 \\
+        steps G:D = 2:1 & 230.54 & 2.395 & 0.755 & 0.628 & 97.7 \\
+        TTUR (lr\_G=1e-4, lr\_D=4e-4) & 376.69 & 1.021 & 0.341 & 0.074 & 45.4 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig7_hyperparameters_ablation.png}
+    \caption{Влияние гиперпараметров на FID, IS и попарное разнообразие}
+    \label{fig:hp}
+\end{figure}
+
+На рисунке 8 представлена плавная линейная интерполяция $z(\alpha) = (1 - \alpha)z_1 + \alpha z_2$ в латентном пространстве лучшей модели и распределение сгенерированных цифр по всем 10 классам. Непрерывный морфинг одной цифры в другую и охват всех классов от 0 до 9 подтверждают обобщающую способность генератора и отсутствие эффекта \emph{mode collapse}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig8_latent_interpolation.png}
+    \caption{Интерполяция в латентном пространстве и баланс классов лучшей модели}
+    \label{fig:interp}
+\end{figure}
+
+% ==============================================================================
+% 7. ВЫВОДЫ
+% ==============================================================================
+\section{Выводы}
+
+В ходе выполнения лабораторной работы:
+\begin{enumerate}
+    \item Подготовлен стратифицированный конвейер MNIST $32\times32$ с нормализацией в $[-1, 1]$ под выход \texttt{tanh} и оптимизированным пайплайном \texttt{tf.data.Dataset} (\texttt{shuffle} до \texttt{batch(..., drop\_remainder=True)} и \texttt{prefetch(AUTOTUNE)}).
+    \item Реализована архитектура \texttt{DCGAN} с транспонированными свёртками $4\times4$ (\texttt{strides=2}, \texttt{use\_bias=False} перед \texttt{BatchNormalization}) в генераторе и свёрточным понижением размерности (\texttt{strides=2} вместо \texttt{MaxPooling2D}) в дискриминаторе.
+    \item Разработан цикл обучения на двух раздельных лентах \texttt{tf.GradientTape} (с \texttt{tf.stop\_gradient} и \texttt{watch\_accessed\_variables=False}), проверена альтернатива \texttt{gan\_model.train\_on\_batch} и подтверждена численная устойчивость \texttt{BinaryCrossentropy(from\_logits=True)} при экстремальных логитах. Базовый \texttt{DCGAN-BCE} за 20 эпох снизил FID с $345.94$ до $40.87$ и повысил IS с $1.18$ до $5.52$.
+    \item Построены визуализации эволюции фиксированного шума, гистограмм яркости, попиксельных средних карт и интерполяции в латентном пространстве, доказавшие отсутствие запоминания выборки и \emph{mode collapse}.
+    \item На едином честном протоколе исследованы модификации архитектуры, 5 функций потерь и 8 наборов гиперпараметров: подтверждена критичность \texttt{BatchNormalization} в генераторе ($\mathrm{FID} = 199.25$ при удалении против $106.17$ с \texttt{ELU}), преимущество \texttt{WGAN-GP} ($\mathrm{FID} = 66.49$, $\mathrm{IS} = 4.62$) над грубым \texttt{WGAN-clip} ($\mathrm{FID} = 214.39$) и критическая чувствительность GAN к шагу обучения и балансу обновлений.
+\end{enumerate}
+
+\end{document}

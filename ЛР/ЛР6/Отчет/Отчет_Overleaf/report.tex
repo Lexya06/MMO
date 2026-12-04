@@ -1,0 +1,976 @@
+\documentclass[14pt,a4paper]{extarticle}
+
+% ==============================================================================
+% ШАБЛОН ОТЧЕТА ПО СТП 01-2017 ДЛЯ БГУИР (ФКСиС / ПОИТ)
+% ==============================================================================
+
+% --- 1. Поддержка кириллицы, кодировок и шрифтов (СТП 01-2017) ---
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{tempora}
+
+% --- 2. Геометрия страницы (Левое 30мм, Правое 15мм, Верхнее 20мм, Нижнее 20мм) ---
+\usepackage[a4paper, left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+
+% --- 3. Межстрочный интервал и абзацный отступ (1.25 см) ---
+\usepackage{setspace}
+\setstretch{1.25}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% --- 4. Предотвращение выезда за границы ---
+\sloppy
+\emergencystretch=2.5em
+\righthyphenmin=2
+\lefthyphenmin=2
+
+% --- 5. Математические пакеты и таблицы ---
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+% --- 6. Подписи к рисункам и таблицам по СТП 01-2017 (длинное тире, без точек) ---
+\DeclareCaptionLabelSeparator{emdash}{~---~}
+\captionsetup[figure]{name=Рисунок, labelsep=emdash, justification=centering, font=normalfont, size=normalsize}
+\captionsetup[table]{name=Таблица, labelsep=emdash, justification=raggedright, singlelinecheck=false, font=normalfont, size=normalsize}
+
+% --- 7. Заголовки разделов и подразделов (14pt, без точек) ---
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\normalsize\raggedright}{\thesection}{1em}{\MakeUppercase}
+\titleformat{\subsection}[block]{\bfseries\normalsize\raggedright}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize\raggedright}{\thesubsubsection}{1em}{}
+
+\providecommand{\sectionbreak}{}
+\renewcommand{\sectionbreak}{\clearpage}
+
+\titlespacing*{\section}{\parindent}{18pt}{18pt}
+\titlespacing*{\subsection}{\parindent}{18pt}{18pt}
+\titlespacing*{\subsubsection}{\parindent}{18pt}{18pt}
+
+% --- 8. Листинги кода по СТП 01-2017 ---
+\usepackage{fvextra}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{CodeListing}{Verbatim}{
+    fontsize=\fontsize{9pt}{11pt}\selectfont,
+    frame=none,
+    breaklines=true
+}
+
+% --- 9. Списки (маркер-дефис -) ---
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.25cm}
+\setlist[enumerate]{label=\arabic*., leftmargin=1.25cm}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=1.25cm}
+\setlist[enumerate,2]{label=\arabic{enumi}.\arabic*., leftmargin=1.25cm}
+\setlist[itemize]{label=-, leftmargin=1.25cm}
+\renewcommand{\labelitemi}{-}
+\renewcommand{\labelitemii}{-}
+
+% --- 10. Нумерация страниц справа внизу ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=blue
+}
+
+\begin{document}
+
+% ==============================================================================
+% 1. ТИТУЛЬНЫЙ ЛИСТ (кафедра ПОИТ / ФКСиС БГУИР)
+% ==============================================================================
+\begin{titlepage}
+    \begin{center}
+        Министерство образования Республики Беларусь\\[0.15cm]
+        Учреждение образования\\[0.15cm]
+        «БЕЛОРУССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ\\
+        ИНФОРМАТИКИ И РАДИОЭЛЕКТРОНИКИ»
+    \end{center}
+    
+    \vspace{0.4cm}
+    
+    \begin{flushleft}
+        Факультет компьютерных систем и сетей\\[0.1cm]
+        Кафедра программного обеспечения информационных технологий\\[0.1cm]
+        Дисциплина: Методы машинного обучения (ММО)
+    \end{flushleft}
+    
+    \vspace{2.2cm}
+    
+    \begin{center}
+        \large\textbf{ОТЧЕТ}\\[0.2cm]
+        \normalsize
+        {по лабораторной работе № 6}\\[0.2cm]
+        Вариант № 2\\[0.3cm]
+        Тема работы: Ансамблевые модели
+    \end{center}
+    
+    \vspace{2.5cm}
+    
+    \noindent
+    \begin{tabular}{@{}p{0.62\textwidth}@{}p{0.38\textwidth}@{}}
+        Выполнила: & \\
+        студентка гр. 351002 & Алексейчик Я.\,Н. \\[0.5cm]
+        Проверил: & Лебедевич А.\,В.
+    \end{tabular}
+    
+    \vfill
+    
+    \begin{center}
+        Минск 2026
+    \end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% ==============================================================================
+% 2. ЦЕЛЬ ВЫПОЛНЕНИЯ ЛАБОРАТОРНОЙ РАБОТЫ
+% ==============================================================================
+\section{Цель работы}
+
+Целью лабораторной работы является изучение теоретических основ и практических механизмов ансамблевого обучения на примере алгоритма случайного леса (\texttt{Random Forest}) в задаче регрессии:
+\begin{itemize}
+    \item выполнение корректной предобработки набора данных \texttt{StudentPerformanceFactors.csv} (устранение физической аномалии, импутация пропусков, кодирование категорий и масштабирование) с исключением утечки данных (\textit{Data Leakage});
+    \item построение и оценка качества базовой модели \texttt{RandomForestRegressor} с параметрами по умолчанию по метрикам \texttt{MSE}, \texttt{RMSE}, \texttt{MAE}, $R^2$ и \texttt{Out-of-Bag} (\texttt{OOB});
+    \item исследование влияния гиперпараметров (\texttt{n\_estimators}, \texttt{max\_depth}, \texttt{max\_features}) на обобщающую способность и переобучение модели;
+    \item подбор оптимальных гиперпараметров с помощью кросс-валидации \texttt{GridSearchCV} и повторная оценка настроенной модели;
+    \item интерпретация важности признаков методами \texttt{Mean Decrease in Impurity} (\texttt{MDI}) и \texttt{Permutation Importance}.
+\end{itemize}
+
+% ==============================================================================
+% 3. ТЕОРИЯ ПО ЛАБОРАТОРНОЙ РАБОТЕ (не более 4 страниц)
+% ==============================================================================
+\section{Теоретическая часть}
+
+\subsection{Разложение ошибки и бэггинг}
+Одиночные решающие деревья обладают низким смещением, но высоким разбросом (\textit{Variance}): при небольших изменениях обучающей выборки структура дерева существенно меняется. Ожидаемая ошибка модели на новых данных раскладывается на шум, квадрат смещения и разброс:
+\begin{equation}
+    \mathrm{Error}(x) = \mathrm{Noise}^2 + \mathrm{Bias}^2 + \mathrm{Variance}.
+\end{equation}
+
+Бэггинг (\textit{Bootstrap Aggregating}) формирует $B$ бутстрап-выборок длины $l$ путем случайного отбора объектов из исходной выборки с возвращением и обучает на каждой независимую модель $b_b(x)$. В задаче регрессии прогноз ансамбля равен среднему ответов базовых моделей:
+\begin{equation}
+    a(x) = \frac{1}{B} \sum_{b=1}^{B} b_b(x).
+\end{equation}
+Если дисперсия отдельного дерева равна $\sigma^2$, а средняя попарная корреляция между ошибками деревьев составляет $\rho$, то дисперсия ансамбля определяется соотношением:
+\begin{equation}
+    \mathrm{Var}\!\left(\frac{1}{B} \sum_{b=1}^{B} b_b(x)\right) = \rho\sigma^2 + \frac{1 - \rho}{B}\sigma^2,
+\end{equation}
+\noindent где $\rho\sigma^2$ --- неустранимая при росте $B$ часть дисперсии, обусловленная схожестью базовых деревьев; $\frac{1 - \rho}{B}\sigma^2$ --- слагаемое, стремящееся к нулю при увеличении числа деревьев $B$.
+
+\subsection{Случайный лес и оценка Out-of-Bag (OOB)}
+Случайный лес (\textit{Random Forest}) дополнительно декоррелирует деревья за счет метода случайных подпространств: в каждом узле каждого дерева при поиске лучшего предиката $[x_j \le t]$ случайно без возвращения выбираются только $m$ из $d$ признаков (для регрессии классически рекомендуется $m = d/3$). В отличие от обычного метода случайных подпространств, перевыбор подмножества признаков выполняется заново в каждом узле.
+
+При бутстрапе вероятность того, что конкретный объект не попадет в очередную подвыборку объема $l$, равна:
+\begin{equation}
+    P(\mathrm{OOB}) = \left(1 - \frac{1}{l}\right)^l \xrightarrow{l \to \infty} e^{-1} \approx 0.3679.
+\end{equation}
+Около $36.8\%$ объектов не участвуют в обучении конкретного дерева и формируют выборку \textit{Out-of-Bag} (\texttt{OOB}). Усреднение прогнозов только тех деревьев $T_i$, которые не обучались на объекте $x_i$, дает несмещенную внутреннюю оценку качества:
+\begin{equation}
+    \mathrm{OOB} = \frac{1}{l}\sum_{i=1}^{l} L\!\left(y_i, \frac{1}{|T_i|}\sum_{b \in T_i} b_b(x_i)\right),
+\end{equation}
+\noindent где $L(y, \hat{y})$ --- функция потерь; $T_i$ --- множество деревьев, для которых объект $x_i$ не вошел в бутстрап-подвыборку.
+
+\subsection{Метрики качества регрессии и важность признаков}
+Для оценки качества регрессионных моделей применяются среднеквадратичная ошибка ($\mathrm{MSE}$), корень из нее ($\mathrm{RMSE}$), средняя абсолютная ошибка ($\mathrm{MAE}$) и коэффициент детерминации $R^2$:
+\begin{equation}
+    \mathrm{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2, \qquad
+    \mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|, \qquad
+    R^2 = 1 - \frac{\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{n}(y_i - \bar{y})^2},
+\end{equation}
+\noindent где $y_i$ --- истинное значение целевой переменной; $\hat{y}_i$ --- прогноз модели; $\bar{y}$ --- среднее по выборке из $n$ объектов.
+
+Подбор гиперпараметров выполняется с помощью \texttt{GridSearchCV} на $k$-блочной кросс-валидации строго на обучающей выборке. Важность признаков оценивается двумя способами: встроенной метрикой \texttt{MDI} (нормированное взвешенное снижение дисперсии по узлам деревьев на обучении) и перестановочной важностью \texttt{Permutation Importance} (падение тестовой метрики $R^2$ при случайном перемешивании значений одного признака).
+
+% ==============================================================================
+% 4. ФОРМУЛИРОВКА ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Формулировка индивидуального задания}
+
+В соответствии с заданием кафедры ПОИТ к лабораторной работе № 6 (задание для четных вариантов --- «Случайный лес», вариант № 2):
+\begin{enumerate}
+    \item Подготовить и проанализировать набор данных для обучения модели. Провести очистку данных и их предобработку (обработка пропусков, нормализация/стандартизация, кодирование категориальных признаков). Если необходимо, выполнить масштабирование данных. Использовать датасет, который был выбран для разведывательного анализа данных (\texttt{StudentPerformanceFactors.csv}).
+    \item Обучить модель случайного леса на выбранных данных: создать модель случайного леса с исходными параметрами, обучить модель на тренировочной части данных, сделать прогнозы на тестовой части.
+    \item Оценить качество модели с помощью метрик (\texttt{MSE}, \texttt{RMSE}, \texttt{MAE}, $R^2$ для регрессии).
+    \item Визуализировать результаты прогнозирования.
+    \item Провести настройку гиперпараметров модели (число деревьев, глубина деревьев, число признаков и др.).
+    \item Использовать \texttt{GridSearchCV} для подбора оптимальных параметров.
+    \item Повторить обучение и оценку качества модели с новыми параметрами.
+    \item Выполнить интерпретацию важности признаков.
+    \item Построить график важности признаков и определить, какие признаки вносят наибольший вклад в решение задачи.
+\end{enumerate}
+
+% ==============================================================================
+% 5. ВЕСЬ КОД РЕШЕНИЯ ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Код решения индивидуального задания}
+
+Ниже приведен полный исходный код всех кодовых ячеек интерактивного ноутбука \texttt{lab06\_random\_forest.ipynb}:
+
+\begin{CodeListing}
+# === Ячейка 1 (ноутбук: cell 1) ===
+# Импорт базовых библиотек анализа данных и визуализации
+import os
+import time
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Импорт инструментов предобработки, валидации, моделей и метрик Scikit-Learn
+from sklearn.model_selection import train_test_split, KFold, GridSearchCV
+from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import (
+    mean_squared_error,
+    root_mean_squared_error,
+    mean_absolute_error,
+    r2_score,
+)
+from sklearn.inspection import permutation_importance
+
+# Фиксация единого зерна генератора случайных чисел для 100% воспроизводимости
+RANDOM_STATE = 42
+np.random.seed(RANDOM_STATE)
+
+# Глобальные настройки графиков Matplotlib и Seaborn
+sns.set_theme(style='whitegrid', context='notebook')
+plt.rcParams['figure.dpi'] = 120
+plt.rcParams['axes.titlesize'] = 12
+plt.rcParams['axes.labelsize'] = 11
+plt.rcParams['font.size'] = 10
+%matplotlib inline
+
+# Универсальное определение директорий: ноутбук работает как из ЛР6/, так и из ЛР6/Решение/
+cwd = Path.cwd().resolve()
+if cwd.name == 'Решение':
+    LAB_DIR = cwd.parent
+    SOLUTION_DIR = cwd
+else:
+    LAB_DIR = cwd
+    SOLUTION_DIR = cwd / 'Решение'
+
+IMAGES_DIRS = [
+    SOLUTION_DIR / 'images',
+    LAB_DIR / 'Отчет' / 'Отчет_Overleaf' / 'images',
+]
+RESULTS_DIR = SOLUTION_DIR / 'results'
+
+for d in IMAGES_DIRS + [RESULTS_DIR]:
+    d.mkdir(parents=True, exist_ok=True)
+
+
+def save_plot(filename: str) -> None:
+    """Синхронно сохраняет текущую фигуру в 300 DPI во все папки отчета и решения."""
+    for d in IMAGES_DIRS:
+        plt.savefig(d / filename, dpi=300, bbox_inches='tight')
+    print(f"[График сохранен (300 DPI)]: {filename}")
+
+
+def evaluate_regression(y_true, y_pred) -> dict:
+    """Вычисляет четыре стандартные метрики регрессии: MSE, RMSE, MAE и R2."""
+    return {
+        'MSE': float(mean_squared_error(y_true, y_pred)),
+        'RMSE': float(root_mean_squared_error(y_true, y_pred)),
+        'MAE': float(mean_absolute_error(y_true, y_pred)),
+        'R2': float(r2_score(y_true, y_pred)),
+    }
+
+
+print(f"Рабочая папка: {cwd}")
+print(f"Папка результатов: {RESULTS_DIR}")
+print(f"RANDOM_STATE = {RANDOM_STATE}")
+
+# === Ячейка 2 (ноутбук: cell 3) ===
+# Поиск CSV-файла независимо от того, открыт ноутбук в корне ЛР6 или в папке Решение
+csv_candidates = [
+    SOLUTION_DIR / 'StudentPerformanceFactors.csv',
+    Path('StudentPerformanceFactors.csv'),
+    LAB_DIR.parent / 'ЛР2' / 'Задание' / 'StudentPerformanceFactors' / 'StudentPerformanceFactors.csv',
+]
+data_path = next((p for p in csv_candidates if p.exists()), None)
+if data_path is None:
+    raise FileNotFoundError("Файл StudentPerformanceFactors.csv не найден.")
+
+df = pd.read_csv(data_path)
+print(f"Источник данных: {data_path}")
+print(f"Размерность датасета: {df.shape[0]} строк x {df.shape[1]} столбцов")
+
+# Выделение числовых и категориальных столбцов (совместимо с StringDtype в Pandas 3.x)
+numeric_cols = df.select_dtypes(include='number').columns.tolist()
+categorical_cols = df.select_dtypes(exclude='number').columns.tolist()
+print(f"Числовых столбцов ({len(numeric_cols)}): {numeric_cols}")
+print(f"Категориальных столбцов ({len(categorical_cols)}): {categorical_cols}")
+
+# Анализ пропусков
+missing_counts = df.isna().sum()
+missing_df = pd.DataFrame({
+    'Пропусков (шт.)': missing_counts[missing_counts > 0],
+    'Доля (%)': (missing_counts[missing_counts > 0] / len(df) * 100).round(2),
+}).sort_values(by='Пропусков (шт.)', ascending=False)
+print("\nСводка пропущенных значений до очистки:")
+display(missing_df)
+
+# Исправление физической ошибки шкалы (Exam_Score > 100 -> 100)
+anomalies_cnt = int((df['Exam_Score'] > 100).sum())
+print(f"Обнаружено физических аномалий Exam_Score > 100: {anomalies_cnt}")
+df['Exam_Score'] = df['Exam_Score'].clip(upper=100)
+
+print("\nОписательные статистики числовых признаков:")
+display(df[numeric_cols].describe().round(2).T)
+
+# === Ячейка 3 (ноутбук: cell 5) ===
+# 1. Разделяем признаки и целевую переменную, затем делим выборку ДО любых вычислений статистик
+X_raw = df.drop(columns=['Exam_Score'])
+y = df['Exam_Score']
+
+X_train_raw, X_test_raw, y_train, y_test = train_test_split(
+    X_raw, y, test_size=0.20, random_state=RANDOM_STATE
+)
+print(f"Обучающая выборка (Train): {X_train_raw.shape[0]} объектов")
+print(f"Тестовая выборка  (Test):  {X_test_raw.shape[0]} объектов")
+
+# 2. Заполнение пропусков модой, вычисленной ИСКЛЮЧИТЕЛЬНО на X_train
+cols_with_na = ['Parental_Education_Level', 'Teacher_Quality', 'Distance_from_Home']
+train_modes = {col: X_train_raw[col].mode()[0] for col in cols_with_na}
+print(f"Моды для заполнения (по X_train): {train_modes}")
+
+X_train_imp = X_train_raw.fillna(train_modes)
+X_test_imp = X_test_raw.fillna(train_modes)
+
+# 3. Кодирование категориальных признаков: бинарное + порядковое + One-Hot
+binary_and_ordinal_maps = {
+    'Extracurricular_Activities': {'No': 0, 'Yes': 1},
+    'Internet_Access': {'No': 0, 'Yes': 1},
+    'Learning_Disabilities': {'No': 0, 'Yes': 1},
+    'School_Type': {'Public': 0, 'Private': 1},
+    'Gender': {'Male': 0, 'Female': 1},
+    'Parental_Involvement': {'Low': 0, 'Medium': 1, 'High': 2},
+    'Access_to_Resources': {'Low': 0, 'Medium': 1, 'High': 2},
+    'Motivation_Level': {'Low': 0, 'Medium': 1, 'High': 2},
+    'Family_Income': {'Low': 0, 'Medium': 1, 'High': 2},
+    'Teacher_Quality': {'Low': 0, 'Medium': 1, 'High': 2},
+    'Distance_from_Home': {'Near': 0, 'Moderate': 1, 'Far': 2},
+    'Parental_Education_Level': {'High School': 0, 'College': 1, 'Postgraduate': 2},
+}
+
+
+def encode_features(df_part: pd.DataFrame) -> pd.DataFrame:
+    out = df_part.copy()
+    for col, mapping in binary_and_ordinal_maps.items():
+        out[col] = out[col].map(mapping)
+    # Для деревьев оставляем все категории OHE без drop_first=True
+    out = pd.get_dummies(out, columns=['Peer_Influence'], dtype=int)
+    return out
+
+
+X_train = encode_features(X_train_imp)
+X_test = encode_features(X_test_imp).reindex(columns=X_train.columns, fill_value=0)
+
+assert X_train.isna().sum().sum() == 0 and X_test.isna().sum().sum() == 0
+print(f"Матрицы после кодирования: X_train={X_train.shape}, X_test={X_test.shape}, пропусков=0")
+
+# 4. Масштабирование числовых признаков через StandardScaler (fit только на X_train)
+num_feature_cols = [c for c in numeric_cols if c != 'Exam_Score']
+scaler = StandardScaler()
+X_train_scaled = X_train.copy()
+X_test_scaled = X_test.copy()
+X_train_scaled[num_feature_cols] = scaler.fit_transform(X_train[num_feature_cols])
+X_test_scaled[num_feature_cols] = scaler.transform(X_test[num_feature_cols])
+
+print("\nКонтроль StandardScaler (mean ~ 0, std ~ 1 на Train):")
+display(X_train_scaled[num_feature_cols].agg(['mean', 'std']).round(4))
+
+# 5. Визуализация результатов этапа EDA и предобработки (Рисунок 1)
+fig, axes = plt.subplots(1, 3, figsize=(18, 5.2))
+
+# Панель А: Пропуски до и после импутации
+na_before = X_raw[cols_with_na].isna().sum()
+na_after = pd.concat([X_train_imp, X_test_imp])[cols_with_na].isna().sum()
+x_pos = np.arange(len(cols_with_na))
+axes[0].bar(x_pos - 0.18, na_before.values, width=0.36, label='До очистки', color='#E74C3C')
+axes[0].bar(x_pos + 0.18, na_after.values, width=0.36, label='После импутации', color='#2ECC71')
+for i, v in enumerate(na_before.values):
+    axes[0].text(i - 0.18, v + 2, str(v), ha='center', fontweight='bold')
+    axes[0].text(i + 0.18, 2, '0', ha='center', fontweight='bold', color='#1E8449')
+axes[0].set_xticks(x_pos)
+axes[0].set_xticklabels([c.replace('_', '\n', 1) for c in na_before.index])
+axes[0].set_ylim(0, 108)
+axes[0].set_ylabel('Количество пропусков (шт.)')
+axes[0].set_title('А) Устранение пропусков модой X_train', fontweight='bold')
+axes[0].legend(loc='upper right')
+
+# Панель Б: Распределение целевой переменной Exam_Score
+sns.histplot(y, bins=30, kde=True, color='#2E86C1', ax=axes[1])
+axes[1].axvline(y.mean(), color='#C0392B', ls='--', lw=2, label=f'Среднее = {y.mean():.2f}')
+axes[1].axvline(y.median(), color='#1E8449', ls=':', lw=2, label=f'Медиана = {y.median():.2f}')
+axes[1].set_xlabel('Балл экзамена (Exam_Score)')
+axes[1].set_ylabel('Число студентов')
+axes[1].set_title('Б) Распределение целевого признака (после clip<=100)', fontweight='bold')
+axes[1].legend(loc='upper right')
+
+# Панель В: Топ-10 корреляций с Exam_Score (строго по Train!)
+train_corr = X_train.assign(Exam_Score=y_train).corr()['Exam_Score'].drop('Exam_Score')
+top10_corr = train_corr.reindex(train_corr.abs().sort_values(ascending=True).tail(10).index)
+bar_colors = ['#E74C3C' if v < 0 else '#27AE60' for v in top10_corr.values]
+axes[2].barh(top10_corr.index, top10_corr.values, color=bar_colors)
+axes[2].axvline(0, color='black', lw=0.8)
+for idx_b, val in enumerate(top10_corr.values):
+    offset = 0.015 if val >= 0 else -0.015
+    ha = 'left' if val >= 0 else 'right'
+    axes[2].text(val + offset, idx_b, f'{val:.2f}', va='center', ha=ha, fontsize=9)
+axes[2].set_xlim(-0.18, 0.70)
+axes[2].set_xlabel('Коэффициент корреляции Пирсона (r)')
+axes[2].set_title('В) Топ-10 корреляций с Exam_Score (на Train)', fontweight='bold')
+
+plt.tight_layout(pad=1.8)
+save_plot('fig1_eda_and_preprocessing.png')
+plt.show()
+
+# === Ячейка 4 (ноутбук: cell 7) ===
+# 1. Одиночное решающее дерево (эталон для демонстрации высокой дисперсии)
+dt_default = DecisionTreeRegressor(random_state=RANDOM_STATE)
+dt_default.fit(X_train, y_train)
+
+# 2. Базовый случайный лес с параметрами по умолчанию (на нешкалированных данных)
+rf_default = RandomForestRegressor(random_state=RANDOM_STATE, oob_score=True, n_jobs=-1)
+rf_default.fit(X_train, y_train)
+
+# 3. Базовый случайный лес на данных после StandardScaler (проверка инвариантности)
+rf_scaled = RandomForestRegressor(random_state=RANDOM_STATE, oob_score=True, n_jobs=-1)
+rf_scaled.fit(X_train_scaled, y_train)
+
+# Сбор метрик на Train и Test
+baseline_rows = []
+for name, model, Xtr, Xte in [
+    ('DecisionTree (default)', dt_default, X_train, X_test),
+    ('RandomForest (default, unscaled)', rf_default, X_train, X_test),
+    ('RandomForest (default, StandardScaler)', rf_scaled, X_train_scaled, X_test_scaled),
+]:
+    pred_tr = model.predict(Xtr)
+    pred_te = model.predict(Xte)
+    m_tr = evaluate_regression(y_train, pred_tr)
+    m_te = evaluate_regression(y_test, pred_te)
+    oob = getattr(model, 'oob_score_', np.nan)
+    baseline_rows.append({
+        'Модель': name,
+        'Train MSE': m_tr['MSE'],
+        'Train R2': m_tr['R2'],
+        'Test MSE': m_te['MSE'],
+        'Test RMSE': m_te['RMSE'],
+        'Test MAE': m_te['MAE'],
+        'Test R2': m_te['R2'],
+        'OOB R2': float(oob) if not np.isnan(oob) else np.nan,
+    })
+
+df_baseline = pd.DataFrame(baseline_rows).set_index('Модель')
+print("Сравнение одиночного дерева и базового случайного леса:")
+display(df_baseline.round(4))
+
+# Количественная проверка влияния StandardScaler + float32 внутри sklearn.tree._tree
+pred_diff = np.abs(rf_default.predict(X_test) - rf_scaled.predict(X_test_scaled))
+print(f"\nПроверка инвариантности к StandardScaler:")
+print(f"  Разница Test R2 (scaled - unscaled): {df_baseline.loc['RandomForest (default, StandardScaler)', 'Test R2'] - df_baseline.loc['RandomForest (default, unscaled)', 'Test R2']:+.4f}")
+print(f"  Среднее |y_hat_unscaled - y_hat_scaled|: {pred_diff.mean():.4f} балла, max = {pred_diff.max():.4f}")
+
+# === Ячейка 5 (ноутбук: cell 9) ===
+y_pred_default = rf_default.predict(X_test)
+residuals_default = y_test.values - y_pred_default
+metrics_def = evaluate_regression(y_test, y_pred_default)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5.8))
+
+# Панель А: Истинные vs Предсказанные значения
+ax1.scatter(y_test, y_pred_default, alpha=0.45, s=25, color='#2980B9', edgecolor='white', linewidth=0.4, label='Тестовые студенты')
+min_val = min(y_test.min(), y_pred_default.min()) - 1
+max_val = max(y_test.max(), y_pred_default.max()) + 1
+ax1.plot([min_val, max_val], [min_val, max_val], color='#C0392B', ls='--', lw=2, label=r'Идеальный прогноз ($y = \hat{y}$)')
+ax1.set_xlim(min_val, max_val)
+ax1.set_ylim(min_val, max_val)
+ax1.set_xlabel('Истинный балл (y_test)')
+ax1.set_ylabel('Предсказанный балл (y_pred)')
+ax1.set_title('А) Истинные vs Предсказанные значения (RF Baseline)', fontweight='bold')
+ax1.legend(loc='upper left')
+info_text = (
+    f"$R^2$ = {metrics_def['R2']:.4f}\n"
+    f"MSE = {metrics_def['MSE']:.4f}\n"
+    f"RMSE = {metrics_def['RMSE']:.4f}\n"
+    f"MAE = {metrics_def['MAE']:.4f}"
+)
+ax1.text(
+    0.96, 0.06, info_text, transform=ax1.transAxes,
+    ha='right', va='bottom', fontsize=10,
+    bbox=dict(boxstyle='round,pad=0.45', facecolor='#F8F9F9', edgecolor='#BDC3C7')
+)
+
+# Панель Б: Гистограмма остатков
+sns.histplot(residuals_default, bins=35, kde=True, color='#16A085', ax=ax2)
+ax2.axvline(0, color='#C0392B', ls='--', lw=2, label='Нулевая ошибка (e = 0)')
+ax2.axvline(residuals_default.mean(), color='#2C3E50', ls=':', lw=2,
+            label=f'Среднее остатков = {residuals_default.mean():.3f}')
+ax2.set_xlabel('Остаток модели (y_test - y_pred)')
+ax2.set_ylabel('Число объектов')
+ax2.set_title('Б) Распределение остатков (RF Baseline)', fontweight='bold')
+ax2.legend(loc='upper right')
+
+plt.tight_layout(pad=2.0)
+save_plot('fig2_baseline_rf_diagnostics.png')
+plt.show()
+
+# === Ячейка 6 (ноутбук: cell 11) ===
+# Эксперимент 1: Зависимость MSE (Train, Test, OOB) от числа деревьев n_estimators
+n_trees_grid = [1, 3, 5, 10, 25, 50, 100, 150, 200, 300]
+mse_tr_list, mse_te_list, mse_oob_list, oob_r2_list = [], [], [], []
+
+with warnings.catch_warnings():
+    # При n_estimators <= 10 часть объектов ни разу не попадает в OOB - это ожидаемый эффект
+    warnings.simplefilter('ignore', UserWarning)
+    for n in n_trees_grid:
+        rf_n = RandomForestRegressor(n_estimators=n, oob_score=True, random_state=RANDOM_STATE, n_jobs=-1)
+        rf_n.fit(X_train, y_train)
+        mse_tr_list.append(mean_squared_error(y_train, rf_n.predict(X_train)))
+        mse_te_list.append(mean_squared_error(y_test, rf_n.predict(X_test)))
+        mse_oob_list.append(mean_squared_error(y_train, rf_n.oob_prediction_))
+        oob_r2_list.append(rf_n.oob_score_)
+
+print("Иллюстрация олимпиадной тонкости OOB при малом числе деревьев:")
+for n, oob_r2, oob_mse in zip(n_trees_grid[:4] + n_trees_grid[-2:], oob_r2_list[:4] + oob_r2_list[-2:], mse_oob_list[:4] + mse_oob_list[-2:]):
+    print(f"  n_estimators={n:3d} -> OOB R2={oob_r2:+.4f}, OOB MSE={oob_mse:.2f}")
+
+# Эксперимент 2: Зависимость R2 от максимальной глубины max_depth
+depth_grid = [2, 4, 6, 8, 10, 12, 16, None]
+depth_labels = [str(d) if d is not None else 'None' for d in depth_grid]
+r2_depth_tr, r2_depth_te = [], []
+for d in depth_grid:
+    rf_d = RandomForestRegressor(n_estimators=100, max_depth=d, random_state=RANDOM_STATE, n_jobs=-1)
+    rf_d.fit(X_train, y_train)
+    r2_depth_tr.append(r2_score(y_train, rf_d.predict(X_train)))
+    r2_depth_te.append(r2_score(y_test, rf_d.predict(X_test)))
+
+# Эксперимент 3: Зависимость R2 от доли признаков max_features (метод случайных подпространств)
+mf_grid = [0.2, 'sqrt', 1/3, 0.5, 0.7, 1.0]
+mf_labels = ['0.2', 'sqrt (0.22)', 'd/3 (0.33)', '0.5', '0.7', '1.0 (Bagging)']
+r2_mf_tr, r2_mf_te = [], []
+for mf in mf_grid:
+    rf_m = RandomForestRegressor(n_estimators=100, max_features=mf, random_state=RANDOM_STATE, n_jobs=-1)
+    rf_m.fit(X_train, y_train)
+    r2_mf_tr.append(r2_score(y_train, rf_m.predict(X_train)))
+    r2_mf_te.append(r2_score(y_test, rf_m.predict(X_test)))
+
+# Построение 3-панельного графика (Рисунок 3)
+fig, axes = plt.subplots(1, 3, figsize=(18, 5.2))
+
+# Панель А: n_estimators (Train/Test с B=1, OOB с B=25 без искажения из-за объектов без OOB)
+axes[0].plot(n_trees_grid, mse_tr_list, marker='o', label='Train MSE', color='#2980B9')
+axes[0].plot(n_trees_grid, mse_te_list, marker='s', label='Test MSE', color='#E74C3C')
+idx_oob = [i for i, n in enumerate(n_trees_grid) if n >= 25]
+axes[0].plot([n_trees_grid[i] for i in idx_oob], [mse_oob_list[i] for i in idx_oob],
+             marker='^', ls='--', label=r'OOB MSE ($B \geq 25$)', color='#27AE60')
+axes[0].set_title('А) Влияние числа деревьев (n_estimators)', fontweight='bold')
+axes[0].set_xlabel('Число деревьев (B)')
+axes[0].set_ylabel('MSE')
+axes[0].legend(loc='upper right')
+
+# Панель Б: max_depth
+x_d = np.arange(len(depth_labels))
+axes[1].plot(x_d, r2_depth_tr, marker='o', label='Train $R^2$', color='#2980B9')
+axes[1].plot(x_d, r2_depth_te, marker='s', label='Test $R^2$', color='#E74C3C')
+axes[1].set_xticks(x_d)
+axes[1].set_xticklabels(depth_labels)
+axes[1].set_title('Б) Влияние глубины деревьев (max_depth)', fontweight='bold')
+axes[1].set_xlabel('Максимальная глубина (max_depth)')
+axes[1].set_ylabel(r'Коэффициент детерминации ($R^2$)')
+axes[1].legend(loc='lower right')
+
+# Панель В: max_features
+x_m = np.arange(len(mf_labels))
+axes[2].plot(x_m, r2_mf_tr, marker='o', label='Train $R^2$', color='#2980B9')
+axes[2].plot(x_m, r2_mf_te, marker='s', label='Test $R^2$', color='#E74C3C')
+axes[2].set_xticks(x_m)
+axes[2].set_xticklabels(mf_labels, rotation=18)
+axes[2].set_title('В) Метод случайных подпространств (max_features)', fontweight='bold')
+axes[2].set_xlabel('Доля признаков в узле (max_features)')
+axes[2].set_ylabel(r'Коэффициент детерминации ($R^2$)')
+axes[2].legend(loc='lower left')
+
+plt.tight_layout(pad=1.8)
+save_plot('fig3_hyperparameter_curves.png')
+plt.show()
+
+# === Ячейка 7 (ноутбук: cell 13) ===
+# 1. Настройка и запуск GridSearchCV на 5 фолдах строго по Train
+param_grid = {
+    'n_estimators': [100, 200],
+    'max_depth': [8, 12, 16, None],
+    'min_samples_leaf': [1, 2, 4],
+    'max_features': ['sqrt', 0.5, 1.0],
+}
+cv_strategy = KFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+
+t0 = time.time()
+gs = GridSearchCV(
+    estimator=RandomForestRegressor(random_state=RANDOM_STATE, n_jobs=1),
+    param_grid=param_grid,
+    scoring='r2',
+    cv=cv_strategy,
+    n_jobs=-1,
+    refit=True,
+)
+gs.fit(X_train, y_train)
+elapsed = time.time() - t0
+
+print(f"GridSearchCV завершен за {elapsed:.1f} с ({len(gs.cv_results_['params'])} комбинаций x 5 фолдов).")
+print(f"Оптимальные гиперпараметры: {gs.best_params_}")
+print(f"Лучший средний CV R2:       {gs.best_score_:.4f}")
+
+# Сохранение Топ-10 комбинаций гиперпараметров в CSV
+cv_df = pd.DataFrame(gs.cv_results_).sort_values(by='rank_test_score')
+cols_cv_show = [
+    'rank_test_score', 'param_n_estimators', 'param_max_depth',
+    'param_min_samples_leaf', 'param_max_features', 'mean_test_score', 'std_test_score'
+]
+top10_cv = cv_df[cols_cv_show].head(10).copy()
+top10_cv['param_max_depth'] = top10_cv['param_max_depth'].fillna('None').astype(str)
+top10_cv.to_csv(RESULTS_DIR / 'gridsearch_top10_results.csv', index=False)
+print("\nТоп-10 комбинаций гиперпараметров по результатам кросс-валидации:")
+display(top10_cv.round(4))
+
+# Визуализация срезов сетки GridSearchCV (Рисунок 4)
+best_n = gs.best_params_['n_estimators']
+best_leaf = gs.best_params_['min_samples_leaf']
+best_mf = gs.best_params_['max_features']
+
+cv_sub = cv_df[cv_df['param_n_estimators'] == best_n].copy()
+cv_sub['depth_str'] = cv_sub['param_max_depth'].fillna('None').astype(str)
+cv_sub['mf_str'] = cv_sub['param_max_features'].astype(str)
+depth_order = ['8', '12', '16', 'None']
+
+piv_1 = cv_sub[cv_sub['param_min_samples_leaf'] == best_leaf].pivot(
+    index='depth_str', columns='mf_str', values='mean_test_score'
+).reindex(index=depth_order, columns=['sqrt', '0.5', '1.0'])
+
+piv_2 = cv_sub[cv_sub['mf_str'] == str(best_mf)].pivot(
+    index='depth_str', columns='param_min_samples_leaf', values='mean_test_score'
+).reindex(index=depth_order)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5.2))
+sns.heatmap(piv_1, annot=True, fmt='.4f', cmap='YlGnBu', ax=ax1, cbar_kws={'label': 'Mean CV $R^2$'})
+ax1.set_title(f'А) CV $R^2$: max_depth vs max_features (n={best_n}, leaf={best_leaf})', fontweight='bold')
+ax1.set_xlabel('max_features')
+ax1.set_ylabel('max_depth')
+
+sns.heatmap(piv_2, annot=True, fmt='.4f', cmap='YlGnBu', ax=ax2, cbar_kws={'label': 'Mean CV $R^2$'})
+ax2.set_title(f'Б) CV $R^2$: max_depth vs min_samples_leaf (n={best_n}, max_features={best_mf})', fontweight='bold')
+ax2.set_xlabel('min_samples_leaf')
+ax2.set_ylabel('max_depth')
+
+plt.tight_layout(pad=2.0)
+save_plot('fig4_gridsearch_heatmap.png')
+plt.show()
+
+# 2. Повторное обучение и оценка с оптимальными параметрами (+ OOB)
+best_rf = RandomForestRegressor(
+    **gs.best_params_, oob_score=True, random_state=RANDOM_STATE, n_jobs=-1
+)
+best_rf.fit(X_train, y_train)
+
+pred_best_tr = best_rf.predict(X_train)
+pred_best_te = best_rf.predict(X_test)
+m_best_tr = evaluate_regression(y_train, pred_best_tr)
+m_best_te = evaluate_regression(y_test, pred_best_te)
+
+all_rows = baseline_rows + [{
+    'Модель': 'RandomForest (Tuned GridSearchCV)',
+    'Train MSE': m_best_tr['MSE'],
+    'Train R2': m_best_tr['R2'],
+    'Test MSE': m_best_te['MSE'],
+    'Test RMSE': m_best_te['RMSE'],
+    'Test MAE': m_best_te['MAE'],
+    'Test R2': m_best_te['R2'],
+    'OOB R2': float(best_rf.oob_score_),
+}]
+
+df_all_models = pd.DataFrame(all_rows).set_index('Модель')
+df_all_models.to_csv(RESULTS_DIR / 'models_metrics_comparison.csv')
+
+print("\nИтоговая таблица сравнения всех моделей:")
+styled_table = (
+    df_all_models.round(4)
+    .style
+    .highlight_max(subset=['Test R2', 'OOB R2'], color='#D4EFDF')
+    .highlight_min(subset=['Test MSE', 'Test RMSE', 'Test MAE'], color='#D4EFDF')
+    .format('{:.4f}', na_rep='-')
+)
+display(styled_table)
+
+# Построение Рисунка 5: Сравнение качества моделей до и после настройки
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5.5))
+
+short_names = ['DecisionTree\n(default)', 'RF Baseline\n(unscaled)', 'RF Baseline\n(scaled)', 'RF Tuned\n(GridSearchCV)']
+x_m = np.arange(len(short_names))
+
+# Панель А: Train vs Test R2
+ax1.bar(x_m - 0.18, df_all_models['Train R2'].values, width=0.36, label='Train $R^2$', color='#5DADE2', zorder=3)
+ax1.bar(x_m + 0.18, df_all_models['Test R2'].values, width=0.36, label='Test $R^2$', color='#27AE60', zorder=3)
+ax1.axhline(0.70, color='#C0392B', ls='--', lw=1.6, label='Порог хорошего качества ($R^2 = 0.70$)', zorder=2)
+for i, (tr_v, te_v) in enumerate(zip(df_all_models['Train R2'], df_all_models['Test R2'])):
+    ax1.text(i - 0.18, tr_v + 0.018, f'{tr_v:.3f}', ha='center', fontsize=9, fontweight='bold', zorder=5)
+    ax1.text(
+        i + 0.18, te_v + 0.018, f'{te_v:.3f}', ha='center', fontsize=9, fontweight='bold', zorder=5,
+        bbox=dict(facecolor='white', edgecolor='none', alpha=0.85, pad=0.8)
+    )
+ax1.set_xticks(x_m)
+ax1.set_xticklabels(short_names)
+ax1.set_ylim(0, 1.12)
+ax1.set_ylabel(r'$R^2$')
+ax1.set_title('А) Сравнение Train и Test $R^2$ (снижение переобучения)', fontweight='bold')
+ax1.legend(loc='lower right')
+
+# Панель Б: Ошибки Test MSE, RMSE, MAE
+w = 0.25
+ax2.bar(x_m - w, df_all_models['Test MSE'].values, width=w, label='Test MSE', color='#E74C3C')
+ax2.bar(x_m, df_all_models['Test RMSE'].values, width=w, label='Test RMSE', color='#F39C12')
+ax2.bar(x_m + w, df_all_models['Test MAE'].values, width=w, label='Test MAE', color='#8E44AD')
+for i, (mse_v, rmse_v, mae_v) in enumerate(zip(df_all_models['Test MSE'], df_all_models['Test RMSE'], df_all_models['Test MAE'])):
+    ax2.text(i - w, mse_v + 0.18, f'{mse_v:.2f}', ha='center', fontsize=8.5, fontweight='bold')
+    ax2.text(i, rmse_v + 0.18, f'{rmse_v:.2f}', ha='center', fontsize=8.5, fontweight='bold')
+    ax2.text(i + w, mae_v + 0.18, f'{mae_v:.2f}', ha='center', fontsize=8.5, fontweight='bold')
+ax2.set_xticks(x_m)
+ax2.set_xticklabels(short_names)
+ax2.set_ylim(0, max(df_all_models['Test MSE']) + 1.5)
+ax2.set_ylabel('Значение ошибки')
+ax2.set_title('Б) Метрики ошибок на тестовой выборке', fontweight='bold')
+ax2.legend(loc='upper right')
+
+plt.tight_layout(pad=2.0)
+save_plot('fig5_models_comparison.png')
+plt.show()
+
+# === Ячейка 8 (ноутбук: cell 15) ===
+# 1. Встроенная важность MDI (Mean Decrease in Impurity) и разброс по деревьям
+mdi_mean = best_rf.feature_importances_
+mdi_std = np.std([tree.feature_importances_ for tree in best_rf.estimators_], axis=0)
+
+# 2. Перестановочная важность на отложенной тестовой выборке (X_test, y_test)
+perm_res = permutation_importance(
+    best_rf, X_test, y_test, scoring='r2', n_repeats=10, random_state=RANDOM_STATE, n_jobs=-1
+)
+
+# Сводная таблица важности всех 21 признаков
+df_imp = pd.DataFrame({
+    'Признак': X_train.columns,
+    'MDI (mean)': mdi_mean,
+    'MDI (std)': mdi_std,
+    'Permutation R2 drop (mean)': perm_res.importances_mean,
+    'Permutation R2 drop (std)': perm_res.importances_std,
+}).sort_values(by='Permutation R2 drop (mean)', ascending=False).reset_index(drop=True)
+
+df_imp.to_csv(RESULTS_DIR / 'feature_importances_comparison.csv', index=False)
+
+print("Топ-3 самых важных признака (по Permutation Importance на Test):")
+display(df_imp.head(3).round(4))
+
+print("Топ-3 наименее важных признака (по Permutation Importance на Test):")
+display(df_imp.tail(3).round(4))
+
+# Визуализация Топ-12 признаков (Рисунок 6)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.2))
+
+top12_mdi = df_imp.sort_values(by='MDI (mean)', ascending=True).tail(12)
+ax1.barh(
+    top12_mdi['Признак'], top12_mdi['MDI (mean)'],
+    xerr=top12_mdi['MDI (std)'], color='#3498DB', ecolor='#2C3E50', capsize=3
+)
+for i, (v, err) in enumerate(zip(top12_mdi['MDI (mean)'], top12_mdi['MDI (std)'])):
+    ax1.text(v + err + 0.008, i, f'{v:.3f}', va='center', fontsize=9)
+ax1.set_xlim(0, (top12_mdi['MDI (mean)'] + top12_mdi['MDI (std)']).max() * 1.18)
+ax1.set_xlabel('Нормированное снижение примеси (MDI)')
+ax1.set_title('А) Важность по MDI (feature_importances_, Train)', fontweight='bold')
+
+top12_perm = df_imp.sort_values(by='Permutation R2 drop (mean)', ascending=True).tail(12)
+ax2.barh(
+    top12_perm['Признак'], top12_perm['Permutation R2 drop (mean)'],
+    xerr=top12_perm['Permutation R2 drop (std)'], color='#2ECC71', ecolor='#1E8449', capsize=3
+)
+for i, (v, err) in enumerate(zip(top12_perm['Permutation R2 drop (mean)'], top12_perm['Permutation R2 drop (std)'])):
+    ax2.text(v + err + 0.012, i, f'{v:.3f}', va='center', fontsize=9)
+ax2.set_xlim(0, (top12_perm['Permutation R2 drop (mean)'] + top12_perm['Permutation R2 drop (std)']).max() * 1.18)
+ax2.set_xlabel(r'Падение $R^2$ при перемешивании признака ($\Delta R^2$)')
+ax2.set_title('Б) Перестановочная важность (Permutation Importance, Test)', fontweight='bold')
+
+plt.tight_layout(pad=2.0)
+save_plot('fig6_feature_importance.png')
+plt.show()
+\end{CodeListing}
+
+% ==============================================================================
+% 6. СКРИНШОТЫ ВЫПОЛНЕНИЯ ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Скриншоты выполнения индивидуального задания}
+
+На этапе предобработки исправлена физическая аномалия шкалы (\texttt{Exam\_Score = 101} заменено на 100), после чего датасет разделен на обучающую (5285 объектов, 80\%) и тестовую (1322 объекта, 20\%) выборки до вычисления любых статистик. Пропуски (90 в \texttt{Parental\_Education\_Level}, 78 в \texttt{Teacher\_Quality}, 67 в \texttt{Distance\_from\_Home}) заполнены модами обучающей выборки, категориальные признаки преобразованы бинарным, порядковым и \texttt{One-Hot} кодированием (без \texttt{drop\_first=True}, итого 21 признак). Результаты этапа разведочного анализа представлены на рисунке~\ref{fig:eda}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig1_eda_and_preprocessing.png}
+    \caption{Устранение пропусков, распределение целевой переменной и корреляции на Train}
+    \label{fig:eda}
+\end{figure}
+
+Для оценки качества базовой модели \texttt{RandomForestRegressor} (с параметрами по умолчанию \texttt{n\_estimators=100}, \texttt{max\_features=1.0}) выполнена визуализация диаграммы рассеяния истинных и предсказанных баллов и распределения остатков на тестовой выборке, показанная на рисунке~\ref{fig:baseline}. Заметно сглаживание редких экстремальных значений выше 85 баллов, обусловленное тем, что прогноз случайного леса всегда является выпуклой комбинацией обучающих меток и не способен к экстраполяции.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig2_baseline_rf_diagnostics.png}
+    \caption{Диагностика прогнозов и остатков базового случайного леса на тесте}
+    \label{fig:baseline}
+\end{figure}
+
+Результаты исследования влияния числа деревьев \texttt{n\_estimators}, максимальной глубины \texttt{max\_depth} и доли признаков в узле \texttt{max\_features} приведены на рисунке~\ref{fig:curves}. При росте числа деревьев ошибка на тесте и \texttt{OOB}-ошибка монотонно убывают и выходят на горизонтальное плато без переобучения. Уменьшение \texttt{max\_features} с \texttt{1.0} (чистый бэггинг) до \texttt{d/3} и \texttt{0.5} снижает корреляцию между деревьями и заметно повышает тестовый $R^2$. При малых значениях \texttt{n\_estimators} ($\le 10$) часть объектов попадает во все бутстрап-выборки и не имеет \texttt{OOB}-прогноза, поэтому \texttt{OOB}-кривая на графике отображена начиная с $B \ge 25$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig3_hyperparameter_curves.png}
+    \caption{Зависимость качества случайного леса от гиперпараметров}
+    \label{fig:curves}
+\end{figure}
+
+С помощью \texttt{GridSearchCV} на 5-блочной кросс-валидации \texttt{KFold} (72 комбинации, 360 обучений на \texttt{Train}) подобраны оптимальные гиперпараметры: \texttt{n\_estimators=200}, \texttt{max\_depth=16}, \texttt{min\_samples\_leaf=2}, \texttt{max\_features=0.5} (средний CV $R^2 = 0.6426$). Тепловые карты средних значений CV $R^2$ по срезам сетки изображены на рисунке~\ref{fig:grid}. Топ-5 комбинаций сетки сведены в таблицу~\ref{tab:grid}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig4_gridsearch_heatmap.png}
+    \caption{Тепловые карты результатов кросс-валидации GridSearchCV}
+    \label{fig:grid}
+\end{figure}
+
+\begin{table}[H]
+    \caption{Лучшие 5 комбинаций гиперпараметров по результатам GridSearchCV}
+    \label{tab:grid}
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{c*{6}{>{\centering\arraybackslash}X}}
+        \toprule
+        \textbf{Ранг} &
+        \textbf{n\_}\newline\textbf{estimators} &
+        \textbf{max\_}\newline\textbf{depth} &
+        \textbf{min\_}\newline\textbf{samples\_}\newline\textbf{leaf} &
+        \textbf{max\_}\newline\textbf{features} &
+        \textbf{Mean}\newline\textbf{CV $R^2$} &
+        \textbf{Std}\newline\textbf{CV $R^2$} \\
+        \midrule
+        1 & 200 & 16 & 2 & 0.5 & 0.6426 & 0.0329 \\
+        2 & 200 & None & 2 & 0.5 & 0.6421 & 0.0322 \\
+        3 & 200 & 12 & 2 & 0.5 & 0.6408 & 0.0330 \\
+        4 & 100 & 12 & 2 & 0.5 & 0.6404 & 0.0332 \\
+        5 & 100 & 16 & 2 & 0.5 & 0.6403 & 0.0326 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+После повторного обучения модели с оптимальными гиперпараметрами выполнено сопоставление всех исследованных моделей, представленное в таблице~\ref{tab:models} и на рисунке~\ref{fig:models}. Одиночное решающее дерево критически переобучилось (\texttt{Train $R^2 = 1.0000$}, \texttt{Test $R^2 = 0.1881$}). Базовый случайный лес повысил тестовый $R^2$ до \texttt{0.6674}, а настройка в \texttt{GridSearchCV} позволила преодолеть порог $0.70$, снизив разрыв между обучением и тестом (\texttt{Train $R^2 = 0.8728$}, \texttt{Test $R^2 = 0.7015$}, \texttt{RMSE = 2.0539}, \texttt{MAE = 0.9933}). Применение \texttt{StandardScaler} практически не изменило метрики ($\Delta R^2 = 0.0036$ возникает из-за округления \texttt{np.float32} внутри Cython-кода \texttt{sklearn} при разрешении пороговых коллизий).
+
+\begin{table}[H]
+    \caption{Сравнение метрик качества моделей на обучающей и тестовой выборках}
+    \label{tab:models}
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X *{7}{>{\centering\arraybackslash}p{14.5mm}}}
+        \toprule
+        \textbf{Модель} &
+        \textbf{Train}\newline\textbf{MSE} &
+        \textbf{Train}\newline\textbf{$R^2$} &
+        \textbf{Test}\newline\textbf{MSE} &
+        \textbf{Test}\newline\textbf{RMSE} &
+        \textbf{Test}\newline\textbf{MAE} &
+        \textbf{Test}\newline\textbf{$R^2$} &
+        \textbf{OOB}\newline\textbf{$R^2$} \\
+        \midrule
+        DecisionTree (default) & 0.0000 & 1.0000 & 11.4758 & 3.3876 & 1.6876 & 0.1881 & --- \\
+        RF Baseline (unscaled) & 0.7931 & 0.9484 & 4.7015 & 2.1683 & 1.0798 & 0.6674 & 0.6112 \\
+        RF Baseline (StandardScaler) & 0.7892 & 0.9487 & 4.6506 & 2.1565 & 1.0746 & 0.6710 & 0.6130 \\
+        RF Tuned (GridSearchCV) & 1.9554 & 0.8728 & 4.2187 & 2.0539 & 0.9933 & 0.7015 & 0.6425 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig5_models_comparison.png}
+    \caption{Сравнение коэффициента детерминации $R^2$ и ошибок моделей на тесте}
+    \label{fig:models}
+\end{figure}
+
+Для интерпретации вклада факторов сопоставлены встроенная важность \texttt{MDI} (\texttt{feature\_importances\_}) и перестановочная важность \texttt{Permutation Importance} на отложенном тесте. Графики важности 12 ведущих признаков показаны на рисунке~\ref{fig:imp}, а числовые значения для трех самых важных и трех наименее важных факторов сведены в таблицу~\ref{tab:imp}. Оба метода уверенно выделяют решающую роль посещаемости (\texttt{Attendance}) и времени самостоятельной подготовки (\texttt{Hours\_Studied}), тогда как \texttt{Gender}, \texttt{School\_Type} и \texttt{Peer\_Influence\_Neutral} практически не влияют на итоговый балл.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig6_feature_importance.png}
+    \caption{Сравнение важности признаков по критериям MDI и Permutation Importance}
+    \label{fig:imp}
+\end{figure}
+
+\begin{table}[H]
+    \caption{Топ-3 наиболее важных и Топ-3 наименее важных признаков модели}
+    \label{tab:imp}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X cccc}
+        \toprule
+        \textbf{Признак} & \textbf{MDI (mean)} & \textbf{MDI (std)} & \textbf{Perm. $\Delta R^2$ (mean)} & \textbf{Perm. $\Delta R^2$ (std)} \\
+        \midrule
+        Attendance & 0.4094 & 0.0184 & 0.7080 & 0.0159 \\
+        Hours\_Studied & 0.2460 & 0.0157 & 0.4098 & 0.0216 \\
+        Previous\_Scores & 0.0777 & 0.0132 & 0.0510 & 0.0054 \\
+        \midrule
+        Peer\_Influence\_Neutral & 0.0050 & 0.0045 & 0.0005 & 0.0002 \\
+        School\_Type & 0.0067 & 0.0057 & 0.0004 & 0.0005 \\
+        Gender & 0.0068 & 0.0059 & -0.0001 & 0.0002 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ==============================================================================
+% 7. ВЫВОДЫ ПО ЛАБОРАТОРНОЙ РАБОТЕ
+% ==============================================================================
+\section{Выводы}
+
+В ходе выполнения лабораторной работы № 6:
+\begin{enumerate}
+    \item Выполнены очистка и предобработка датасета \texttt{StudentPerformanceFactors.csv} (6607 наблюдений, 21 закодированный признак) без утечки данных: аномалия \texttt{Exam\_Score = 101} приведена к 100, заполнение пропусков модой и \texttt{StandardScaler} настроены исключительно на обучающей выборке. Экспериментально подтверждена инвариантность деревьев решений к масштабированию с точностью до эффекта 32-битной арифметики \texttt{np.float32} ($\Delta R^2 = 0.0036$).
+    \item Продемонстрировано преимущество ансамбля перед одиночным решающим деревом: \texttt{DecisionTreeRegressor} переобучилось (\texttt{Test $R^2 = 0.1881$}, \texttt{MSE = 11.4758}), тогда как даже базовый \texttt{RandomForestRegressor} сократил тестовую ошибку более чем в 2.4 раза (\texttt{Test $R^2 = 0.6674$}, \texttt{MSE = 4.7015}, \texttt{OOB $R^2 = 0.6112$}).
+    \item Исследовано влияние гиперпараметров \texttt{n\_estimators}, \texttt{max\_depth} и \texttt{max\_features}. Подтверждено, что при малом числе деревьев ($B \le 10$) \texttt{OOB}-оценка искажается из-за объектов, вошедших во все бутстрап-выборки, а декорреляция деревьев через \texttt{max\_features < 1.0} повышает качество обобщения.
+    \item При помощи 5-блочного \texttt{GridSearchCV} найдена оптимальная конфигурация (\texttt{n\_estimators=200}, \texttt{max\_depth=16}, \texttt{min\_samples\_leaf=2}, \texttt{max\_features=0.5}), улучшившая метрики на отложенной тестовой выборке до \texttt{Test $R^2 = 0.7015$}, \texttt{MSE = 4.2187}, \texttt{RMSE = 2.0539}, \texttt{MAE = 0.9933}, \texttt{OOB $R^2 = 0.6425$}.
+    \item Методами \texttt{MDI} и \texttt{Permutation Importance} установлено, что наибольший вклад в прогнозирование экзаменационного балла вносят посещаемость занятий (\texttt{Attendance}, \texttt{MDI} = 40.9\%, $\Delta R^2 = 0.7080$) и количество часов самостоятельного обучения (\texttt{Hours\_Studied}, \texttt{MDI} = 24.6\%, $\Delta R^2 = 0.4098$), а наименьший --- \texttt{Gender}, \texttt{School\_Type} и \texttt{Peer\_Influence\_Neutral}.
+\end{enumerate}
+
+\end{document}

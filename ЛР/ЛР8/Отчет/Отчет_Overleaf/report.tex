@@ -1,0 +1,1184 @@
+\documentclass[14pt,a4paper]{extarticle}
+
+% ==============================================================================
+% ЭТАЛОННЫЙ ШАБЛОН ОТЧЕТА ПО СТП 01-2017 ДЛЯ БГУИР (ФКСиС / ПОИТ)
+% ==============================================================================
+
+% --- 1. Поддержка кириллицы, кодировок и шрифтов (СТП 01-2017) ---
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{tempora} % Истинный Times New Roman для кириллицы и латиницы
+
+% --- 2. Геометрия страницы по СТП 01-2017 (Левое 30мм, Правое 15мм, Верхнее 20мм, Нижнее 20мм) ---
+\usepackage[a4paper, left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+
+% --- 3. Межстрочный интервал (полуторный) и абзацный отступ (1.25 см) ---
+\usepackage{setspace}
+\setstretch{1.25}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% --- 4. Предотвращение выезда за границы ---
+\sloppy
+\emergencystretch=2.5em
+\righthyphenmin=2
+\lefthyphenmin=2
+
+% --- 5. Математические пакеты и таблицы ---
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+% --- 6. Оформление подписей к рисункам и таблицам по СТП 01-2017 (длинное тире, без точек) ---
+\DeclareCaptionLabelSeparator{emdash}{~---~}
+\captionsetup[figure]{name=Рисунок, labelsep=emdash, justification=centering, font=normalfont, size=normalsize}
+\captionsetup[table]{name=Таблица, labelsep=emdash, justification=raggedright, singlelinecheck=false, font=normalfont, size=normalsize}
+
+% --- 7. Оформление заголовков разделов и подразделов по СТП 01-2017 (14pt, без точек) ---
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\normalsize\raggedright}{\thesection}{1em}{\MakeUppercase}
+\titleformat{\subsection}[block]{\bfseries\normalsize\raggedright}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize\raggedright}{\thesubsubsection}{1em}{}
+
+% Каждый раздел первого уровня начинается с новой страницы
+\providecommand{\sectionbreak}{}
+\renewcommand{\sectionbreak}{\clearpage}
+
+\titlespacing*{\section}{\parindent}{18pt}{18pt}
+\titlespacing*{\subsection}{\parindent}{18pt}{18pt}
+\titlespacing*{\subsubsection}{\parindent}{18pt}{18pt}
+
+% --- 8. Листинги кода по СТП 01-2017 (быстрый fancyvrb без медленного fvextra/breaklines) ---
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{CodeListing}{Verbatim}{
+    fontsize=\fontsize{8.5pt}{10pt}\selectfont,
+    frame=none
+}
+
+% --- 9. Списки: отступы и стиль маркированных списков (маркер-дефис -) ---
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.25cm}
+\setlist[enumerate]{label=\arabic*., leftmargin=1.25cm}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=1.25cm}
+\setlist[enumerate,2]{label=\arabic{enumi}.\arabic*., leftmargin=1.25cm}
+\setlist[itemize]{label=-, leftmargin=1.25cm}
+\renewcommand{\labelitemi}{-}
+\renewcommand{\labelitemii}{-}
+
+% --- 10. Нумерация страниц справа по СТП 01-2017 ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=blue
+}
+
+\begin{document}
+
+% ==============================================================================
+% 1. ТИТУЛЬНЫЙ ЛИСТ (по эталону кафедры ПОИТ / ФКСиС БГУИР)
+% ==============================================================================
+\begin{titlepage}
+    \begin{center}
+        Министерство образования Республики Беларусь\\[0.15cm]
+        Учреждение образования\\[0.15cm]
+        «БЕЛОРУССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ\\
+        ИНФОРМАТИКИ И РАДИОЭЛЕКТРОНИКИ»
+    \end{center}
+
+    \vspace{0.4cm}
+
+    \begin{flushleft}
+        Факультет компьютерных систем и сетей\\[0.1cm]
+        Кафедра программного обеспечения информационных технологий\\[0.1cm]
+        Дисциплина: Методы машинного обучения (ММО)
+    \end{flushleft}
+
+    \vspace{2.2cm}
+
+    \begin{center}
+        \large\textbf{ОТЧЕТ}\\[0.2cm]
+        \normalsize
+        {по лабораторной работе № 8}\\[0.3cm]
+        Тема работы: Сверточные нейронные сети
+    \end{center}
+
+    \vspace{2.5cm}
+
+    \noindent
+    \begin{tabular}{@{}p{0.62\textwidth}@{}p{0.38\textwidth}@{}}
+        Выполнила: & \\
+        студентка гр. 351002 & Алексейчик Я.\,Н. \\[0.5cm]
+        Проверил: & Лебедевич А.\,В.
+    \end{tabular}
+
+    \vfill
+
+    \begin{center}
+        Минск 2026
+    \end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% ==============================================================================
+% 2. ЦЕЛЬ ВЫПОЛНЕНИЯ ЛАБОРАТОРНОЙ РАБОТЫ
+% ==============================================================================
+\section{Цель работы}
+
+Целью лабораторной работы является:
+\begin{itemize}
+    \item изучение математических основ и архитектурных принципов сверточных нейронных сетей (CNN): операций двумерной свертки, пулинга, пакетной нормализации (\texttt{BatchNormalization}) и регуляризации \texttt{Dropout};
+    \item практическая разработка, обучение и оценка базовой и модернизированной CNN средствами библиотеки \texttt{TensorFlow}/\texttt{Keras} на наборе цветных изображений \texttt{CIFAR-10} с защитой от утечки данных;
+    \item визуализация и интерпретация обученных фильтров первого сверточного слоя, а также анализ адаптации архитектуры к наборам \texttt{MNIST}, \texttt{CIFAR-100} и \texttt{ImageNet};
+    \item самостоятельная программная реализация с нуля адаптивных алгоритмов оптимизации \texttt{AdamW} и \texttt{AMSGrad}, верификация их совпадения с эталоном \texttt{Keras} и сравнение траекторий весов с \texttt{Adam} на 50 итерациях.
+\end{itemize}
+
+% ==============================================================================
+% 3. ТЕОРИЯ ПО ЛАБОРАТОРНОЙ РАБОТЕ (не более 4 страниц)
+% ==============================================================================
+\section{Теоретическая часть}
+
+Сверточные нейронные сети (CNN) строятся по иерархическому принципу пирамиды: последовательность сверточных слоев и слоев подвыборки извлекает локальные пространственные признаки (от краев и цветовых градиентов до фрагментов объектов), после чего полносвязный классификатор вычисляет вероятности классов.
+
+\subsection{Двумерная свертка и подвыборка}
+В библиотеках глубокого обучения слой \texttt{Conv2D} вычисляет дискретную двумерную кросс-корреляцию по всем $C_{\text{in}}$ входным каналам:
+\begin{equation}
+    S(i, j, k) = b_k + \sum_{c=0}^{C_{\text{in}}-1} \sum_{u=0}^{K_h-1} \sum_{v=0}^{K_w-1} I(i \cdot s + u,\, j \cdot s + v,\, c)\, W(u, v, c, k),
+\end{equation}
+где $I$ --- входной тензор; $W$ --- четырехмерный тензор весов; $b_k$ --- смещение фильтра $k$; $s$ --- шаг сканирования. Размерность выходной карты признаков по высоте определяется как
+\begin{equation}
+    H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2P - K_h}{s} \right\rfloor + 1,
+\end{equation}
+где $P$ --- величина нулевого дополнения (\texttt{padding}). Суммарное число обучаемых параметров слоя равно $(K_h K_w C_{\text{in}} + 1)\, C_{\text{out}}$.
+
+Слой подвыборки \texttt{MaxPooling2D} не содержит обучаемых параметров и выбирает максимальное значение в локальном окне $2\times 2$, снижая вычислительную нагрузку и обеспечивая локальную инвариантность к малым сдвигам. При обратном распространении ошибки весь градиент передается только элементу с максимальной активацией на прямом проходе.
+
+\subsection{Функции активации, классификация и регуляризация}
+Для устранения затухания градиентов, свойственного сигмоиде, применяется кусочно-линейная активация $\mathrm{ReLU}(x) = \max(0, x)$. На выходном слое для 10 взаимоисключающих классов используется функция $\mathrm{Softmax}$ и категориальная кросс-энтропия:
+\begin{equation}
+    \hat{p}_c = \frac{e^{z_c - M}}{\sum_{j=1}^{K} e^{z_j - M}}, \qquad \mathcal{L}(\mathbf{y}, \hat{\mathbf{p}}) = -\sum_{c=1}^{K} y_c \log \hat{p}_c,
+\end{equation}
+где $M = \max_j z_j$ --- сдвиг для численной устойчивости; $\mathbf{y} \in \{0, 1\}^K$ --- One-Hot вектор истинной метки; $K = 10$. Градиент композиции Softmax и кросс-энтропии по вектору логитов равен $\hat{\mathbf{p}} - \mathbf{y}$.
+
+Для борьбы с переобучением применяются \texttt{Inverted Dropout} (случайное зануление доли $p$ нейронов на обучении с делением выживших активаций на $1-p$) и пакетная нормализация \texttt{BatchNormalization}:
+\begin{equation}
+    \hat{x} = \frac{x - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}}, \qquad y = \gamma \hat{x} + \beta,
+\end{equation}
+где $\mu_B, \sigma_B^2$ --- среднее и дисперсия мини-батча на обучении (на этапе тестирования заменяемые скользящими статистиками); $\gamma, \beta$ --- обучаемые параметры.
+
+\subsection{Адаптивные оптимизаторы Adam, AdamW и AMSGrad}
+Алгоритм \texttt{Adam} накапливает экспоненциальные скользящие средние первого и второго моментов градиента $g_t = \nabla \mathcal{L}(w_{t-1})$ с коррекцией смещения нуля:
+\begin{equation}
+    m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^2,
+\end{equation}
+\begin{equation}
+    \hat{m}_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^t}, \qquad w_t = w_{t-1} - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \varepsilon},
+\end{equation}
+где $\eta$ --- шаг обучения; $\beta_1, \beta_2 \in [0, 1)$ --- коэффициенты затухания; $\varepsilon$ --- малая константа устойчивости.
+
+Модификация \texttt{AdamW} отделяет регуляризацию весов (\textit{decoupled weight decay}) от адаптивного знаменателя $\sqrt{\hat{v}_t}$, предотвращая ослабление штрафа при больших градиентах:
+\begin{equation}
+    w_t = w_{t-1} - \eta \lambda w_{t-1} - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \varepsilon},
+\end{equation}
+где $\lambda$ --- коэффициент затухания весов (\texttt{weight\_decay}). Модификация \texttt{AMSGrad} устраняет теоретическую расходимость \texttt{Adam}, фиксируя неубывающий максимум второго момента:
+\begin{equation}
+    v_t^{\max} = \max\big(v_{t-1}^{\max},\, v_t\big), \qquad w_t = w_{t-1} - \eta \frac{\sqrt{1 - \beta_2^t}}{1 - \beta_1^t} \frac{m_t}{\sqrt{v_t^{\max}} + \varepsilon}.
+\end{equation}
+
+% ==============================================================================
+% 4. ФОРМУЛИРОВКА ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Формулировка индивидуального задания}
+
+В соответствии с заданием к лабораторной работе № 8 (часть 1 и часть 2) необходимо выполнить следующие пункты:
+\begin{enumerate}
+    \item загрузить набор данных \texttt{CIFAR-10} ($60\,000$ цветных изображений $32\times 32$ пикселя, 10 классов), привести значения пикселей к диапазону $[0, 1]$ и преобразовать метки классов в формат One-Hot;
+    \item определить архитектуру CNN (несколько сверточных слоев с активацией \texttt{ReLU}, слои подвыборки \texttt{MaxPooling}, полносвязные слои \texttt{Dense}, \texttt{Dropout} и выходной слой из 10 нейронов с \texttt{softmax});
+    \item обучить модель с функцией потерь \texttt{categorical\_crossentropy} и оптимизатором \texttt{Adam} в течение 10--20 эпох с контролем точности на обучающей и валидационной выборках;
+    \item оценить модель на тестовом наборе, построить матрицу путаницы и вывести примеры изображений с предсказанными и реальными метками;
+    \item визуализировать фильтры, обученные на первом сверточном слое;
+    \item улучшить модель (увеличить число слоев/фильтров, добавить \texttt{Batch Normalization}, усилить \texttt{Dropout}, изменить \texttt{learning rate} и \texttt{batch size}), провести повторное обучение и оценить результаты;
+    \item сформулировать выводы, описать встреченные проблемы и решения, а также проанализировать необходимые изменения архитектуры для наборов \texttt{MNIST}, \texttt{CIFAR-100} и \texttt{ImageNet};
+    \item в части 2 реализовать два оптимизатора из перечня (\texttt{AdamW} и \texttt{AMSGrad}) и сравнить изменение весов за 50 итераций с \texttt{Adam}.
+\end{enumerate}
+
+% ==============================================================================
+% 5. ВЕСЬ КОД РЕШЕНИЯ ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Код решения индивидуального задания}
+
+Ниже приведен полный программный код всех вычислительных ячеек интерактивного ноутбука \texttt{lab08\_cnn.ipynb} --- от загрузки данных \texttt{CIFAR-10} до обучения обеих CNN-моделей, визуализации фильтров и реализации оптимизаторов \texttt{Adam}, \texttt{AdamW} и \texttt{AMSGrad} с нуля:
+
+\begin{CodeListing}
+# --- Ячейка кода 1 ---
+import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers, models, callbacks, optimizers, utils
+
+# Фиксируем единый seed для Python, NumPy и TensorFlow (как в лекциях)
+RANDOM_STATE = 42
+keras.utils.set_random_seed(RANDOM_STATE)
+
+# Базовые настройки графиков
+plt.rcParams['figure.figsize'] = (11, 5)
+plt.rcParams['font.size'] = 10
+plt.rcParams['axes.titlesize'] = 12
+plt.rcParams['axes.labelsize'] = 10
+plt.rcParams['axes.spines.top'] = False
+plt.rcParams['axes.spines.right'] = False
+
+# Каталоги для сохранения графиков (Решение/images и Отчет/Отчет_Overleaf/images) и
+#   CSV-таблиц
+BASE_DIR = os.getcwd()
+IMAGE_DIRS = [
+    os.path.join(BASE_DIR, 'images'),
+    os.path.abspath(os.path.join(BASE_DIR, '..', 'Отчет', 'Отчет_Overleaf', 'images')),
+]
+RESULTS_DIR = os.path.join(BASE_DIR, 'results')
+for d in IMAGE_DIRS + [RESULTS_DIR]:
+    os.makedirs(d, exist_ok=True)
+
+
+def save_plot(filename: str) -> None:
+    """Сохраняет текущий график в 300 DPI в каталоги решения и Overleaf-отчета."""
+    for d in IMAGE_DIRS:
+        plt.savefig(os.path.join(d, filename), dpi=300, bbox_inches='tight')
+    print(f'[График сохранен]: {filename}')
+
+
+print(f'TensorFlow: {tf.__version__}, Keras: {keras.__version__}, NumPy: {np.__version__}')
+print(f'Воспроизводимость зафиксирована: RANDOM_STATE = {RANDOM_STATE}')
+
+# --- Ячейка кода 2 ---
+# 1. Загружаем встроенный датасет CIFAR-10
+(X_train_raw, y_train_raw), (X_test_raw, y_test_raw) = keras.datasets.cifar10.load_data()
+
+CLASS_NAMES = [
+    'Самолет', 'Автомобиль', 'Птица', 'Кошка', 'Олень',
+    'Собака', 'Лягушка', 'Лошадь', 'Корабль', 'Грузовик'
+]
+NUM_CLASSES = len(CLASS_NAMES)
+
+# 2. Выпрямляем метки из (N, 1) в (N,) и разбиваем train -> train/val со стратификацией
+y_train_full = y_train_raw.squeeze().astype('int32')
+y_test_int = y_test_raw.squeeze().astype('int32')
+
+X_train_split, X_val_split, y_train_int, y_val_int = train_test_split(
+    X_train_raw,
+    y_train_full,
+    test_size=0.1,
+    stratify=y_train_full,
+    random_state=RANDOM_STATE,
+)
+
+# 3. Нормализуем пиксели строго в float32 на отрезок [0.0, 1.0]
+X_train = X_train_split.astype('float32') / 255.0
+X_val = X_val_split.astype('float32') / 255.0
+X_test = X_test_raw.astype('float32') / 255.0
+
+# 4. Кодируем метки классов в формат One-Hot (N, 10)
+y_train_ohe = utils.to_categorical(y_train_int, num_classes=NUM_CLASSES)
+y_val_ohe = utils.to_categorical(y_val_int, num_classes=NUM_CLASSES)
+y_test_ohe = utils.to_categorical(y_test_int, num_classes=NUM_CLASSES)
+
+print('Формы тензоров после подготовки:')
+print(f'  X_train: {X_train.shape}, dtype={X_train.dtype}, range=[{X_train.min():.1f},
+    {X_train.max():.1f}], y_train_ohe: {y_train_ohe.shape}')
+print(f'  X_val:   {X_val.shape}, dtype={X_val.dtype}, range=[{X_val.min():.1f},
+    {X_val.max():.1f}], y_val_ohe:   {y_val_ohe.shape}')
+print(f'  X_test:  {X_test.shape}, dtype={X_test.dtype}, range=[{X_test.min():.1f},
+    {X_test.max():.1f}], y_test_ohe:  {y_test_ohe.shape}')
+print('Баланс классов в Train / Val / Test:')
+print('  Train:', np.bincount(y_train_int))
+print('  Val:  ', np.bincount(y_val_int))
+print('  Test: ', np.bincount(y_test_int))
+
+# --- Ячейка кода 3 ---
+# Визуализируем по одному примеру каждого из 10 классов и распределение RGB-каналов
+fig = plt.figure(figsize=(14, 6.8))
+gs = fig.add_gridspec(3, 5, height_ratios=[1, 1, 0.95], hspace=0.45, wspace=0.22)
+
+for cls_idx in range(NUM_CLASSES):
+    row, col = divmod(cls_idx, 5)
+    ax = fig.add_subplot(gs[row, col])
+    sample_idx = int(np.where(y_train_int == cls_idx)[0][0])
+    ax.imshow(X_train[sample_idx])
+    ax.set_title(f'{cls_idx}: {CLASS_NAMES[cls_idx]}', fontsize=10, fontweight='bold')
+    ax.axis('off')
+
+# Нижняя панель: гистограмма яркостей R, G, B после нормализации [0, 1]
+ax_hist = fig.add_subplot(gs[2, :])
+for ch, (name, color) in enumerate(zip(['Красный (R)', 'Зеленый (G)', 'Синий (B)'],
+    ['#E74C3C', '#27AE60', '#2980B9'])):
+    vals = X_train[:2000, ..., ch].ravel()
+    ax_hist.hist(vals, bins=40, density=True, alpha=0.35, color=color, label=f'{name}
+        (mean={vals.mean():.3f})')
+ax_hist.set_title('Распределение нормированных интенсивностей RGB-каналов (Train)',
+    fontsize=11, fontweight='bold')
+ax_hist.set_xlabel('Интенсивность пикселя в диапазоне [0, 1]')
+ax_hist.set_ylabel('Плотность')
+ax_hist.grid(True, linestyle=':', alpha=0.5)
+ax_hist.legend(loc='upper right')
+
+fig.suptitle('Набор данных CIFAR-10: примеры 10 классов и распределение пикселей',
+    fontsize=13, fontweight='bold', y=0.98)
+save_plot('fig1_cifar10_samples.png')
+plt.show()
+
+# --- Ячейка кода 4 ---
+# Фиксируем seed перед созданием и инициализацией базовой сети
+keras.utils.set_random_seed(RANDOM_STATE)
+
+baseline_model = models.Sequential([
+    layers.Input(shape=(32, 32, 3), name='input_rgb'),
+
+    # Блок 1: выделение низкоуровневых признаков (границы, цветовые контрасты)
+    layers.Conv2D(32, (3, 3), padding='same', activation='relu', name='conv1'),
+    layers.MaxPooling2D((2, 2), name='pool1'),
+
+    # Блок 2: комбинирование локальных признаков в фрагменты объектов
+    layers.Conv2D(64, (3, 3), padding='same', activation='relu', name='conv2'),
+    layers.MaxPooling2D((2, 2), name='pool2'),
+
+    # Полносвязный классификатор на вершине пирамиды
+    layers.Flatten(name='flatten'),
+    layers.Dense(128, activation='relu', name='fc1'),
+    layers.Dropout(0.3, name='dropout1'),
+    layers.Dense(NUM_CLASSES, activation='softmax', name='predictions'),
+], name='baseline_cnn')
+
+baseline_model.summary()
+
+# --- Ячейка кода 5 ---
+EPOCHS_BASE = 15
+BATCH_SIZE_BASE = 128
+LR_BASE = 1e-3
+
+baseline_model.compile(
+    optimizer=optimizers.Adam(learning_rate=LR_BASE),
+    loss='categorical_crossentropy',
+    metrics=['accuracy'],
+)
+
+history_base = baseline_model.fit(
+    X_train,
+    y_train_ohe,
+    epochs=EPOCHS_BASE,
+    batch_size=BATCH_SIZE_BASE,
+    validation_data=(X_val, y_val_ohe),
+    verbose=2,
+)
+
+# Построение кривых обучения Loss и Accuracy
+hist_b = history_base.history
+epochs_b = np.arange(1, EPOCHS_BASE + 1)
+best_epoch_b = int(np.argmin(hist_b['val_loss'])) + 1
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8))
+
+ax1.plot(epochs_b, hist_b['loss'], 'o-', color='#2980B9', lw=2, label='Train Loss')
+ax1.plot(epochs_b, hist_b['val_loss'], 's-', color='#E67E22', lw=2, label='Validation Loss')
+ax1.axvline(best_epoch_b, color='#7F8C8D', ls='--', lw=1.4, label=f'Мин. val_loss (эпоха
+    {best_epoch_b})')
+ax1.set_title('Динамика потерь базовой CNN (Categorical Cross-Entropy)', fontweight='bold')
+ax1.set_xlabel('Эпоха')
+ax1.set_ylabel('Потери (Loss)')
+ax1.grid(True, linestyle=':', alpha=0.6)
+ax1.legend()
+
+ax2.plot(epochs_b, np.array(hist_b['accuracy']) * 100, 'o-', color='#2980B9', lw=2,
+    label='Train Accuracy')
+ax2.plot(epochs_b, np.array(hist_b['val_accuracy']) * 100, 's-', color='#E67E22', lw=2,
+    label='Validation Accuracy')
+ax2.axvline(best_epoch_b, color='#7F8C8D', ls='--', lw=1.4, label=f'Оптимум val_loss (эпоха
+    {best_epoch_b})')
+ax2.set_title('Динамика точности базовой CNN (%)', fontweight='bold')
+ax2.set_xlabel('Эпоха')
+ax2.set_ylabel('Точность (Accuracy), %')
+ax2.grid(True, linestyle=':', alpha=0.6)
+ax2.legend()
+
+plt.tight_layout(pad=1.8)
+save_plot('fig2_baseline_learning_curves.png')
+plt.show()
+
+# --- Ячейка кода 6 ---
+# Оценка базовой модели на тестовой выборке
+base_test_loss, base_test_acc = baseline_model.evaluate(X_test, y_test_ohe, verbose=0)
+base_proba = baseline_model.predict(X_test, verbose=0)
+base_pred = base_proba.argmax(axis=1)
+
+print(f'Базовая CNN: Test Loss = {base_test_loss:.4f} | Test Accuracy = {base_test_acc *
+    100:.2f}%')
+
+# Детальный отчет по классам через scikit-learn
+report_base = classification_report(
+    y_test_int, base_pred, target_names=CLASS_NAMES, output_dict=True, zero_division=0
+)
+df_base_cls = pd.DataFrame(report_base).T.loc[CLASS_NAMES, ['precision', 'recall',
+    'f1-score', 'support']]
+df_base_cls.columns = ['Precision', 'Recall', 'F1-score', 'Support']
+df_base_cls['Support'] = df_base_cls['Support'].astype(int)
+df_base_cls.to_csv(os.path.join(RESULTS_DIR, 'baseline_per_class_metrics.csv'),
+    encoding='utf-8-sig')
+
+display(df_base_cls.style.format({'Precision': '{:.4f}', 'Recall': '{:.4f}', 'F1-score':
+    '{:.4f}'})
+        .highlight_max(subset=['F1-score'], color='#D4EDDA')
+        .highlight_min(subset=['F1-score'], color='#F8D7DA'))
+
+# --- Ячейка кода 7 ---
+# Тепловая карта матрицы путаницы (Confusion Matrix)
+cm_base = confusion_matrix(y_test_int, base_pred)
+
+fig, ax = plt.subplots(figsize=(9.5, 7.8))
+sns.heatmap(
+    cm_base,
+    annot=True,
+    fmt='d',
+    cmap='Blues',
+    xticklabels=CLASS_NAMES,
+    yticklabels=CLASS_NAMES,
+    cbar_kws={'label': 'Число изображений'},
+    ax=ax,
+)
+ax.set_title(f'Матрица путаницы базовой CNN (Test Accuracy = {base_test_acc * 100:.2f}%)',
+    fontweight='bold', pad=12)
+ax.set_xlabel('Предсказанный класс')
+ax.set_ylabel('Истинный класс')
+plt.xticks(rotation=35, ha='right')
+plt.yticks(rotation=0)
+plt.tight_layout()
+save_plot('fig3_baseline_confusion_matrix.png')
+plt.show()
+
+# --- Ячейка кода 8 ---
+# Галерея примеров предсказаний со столбиками вероятностей Softmax (как в лекции 06)
+correct_idx = np.where(base_pred == y_test_int)[0]
+wrong_idx = np.where(base_pred != y_test_int)[0]
+
+# Выбираем 4 уверенных верных примера и 4 показательные ошибки
+rng_vis = np.random.default_rng(RANDOM_STATE)
+chosen_ok = rng_vis.choice(correct_idx, size=4, replace=False)
+chosen_err = rng_vis.choice(wrong_idx, size=4, replace=False)
+sample_indices = np.concatenate([chosen_ok, chosen_err])
+
+fig, axes = plt.subplots(4, 4, figsize=(14, 10))
+for k, idx in enumerate(sample_indices):
+    row = k // 2
+    col_pair = (k % 2) * 2
+    ax_img = axes[row, col_pair]
+    ax_bar = axes[row, col_pair + 1]
+
+    true_lbl = y_test_int[idx]
+    pred_lbl = base_pred[idx]
+    probs = base_proba[idx]
+    is_ok = (true_lbl == pred_lbl)
+
+    ax_img.imshow(X_test[idx])
+    ax_img.set_xticks([])
+    ax_img.set_yticks([])
+    color = '#1E8449' if is_ok else '#C0392B'
+    ax_img.set_title(
+        f'Ист.: {CLASS_NAMES[true_lbl]}\nПред.: {CLASS_NAMES[pred_lbl]} ({probs[pred_lbl] *
+            100:.1f}%)',
+        color=color,
+        fontsize=9.5,
+        fontweight='bold',
+    )
+
+    bars = ax_bar.bar(np.arange(NUM_CLASSES), probs, color='#BDC3C7')
+    bars[pred_lbl].set_color('#E74C3C')
+    bars[true_lbl].set_color('#27AE60')
+    ax_bar.set_ylim(0, 1.05)
+    ax_bar.set_xticks(np.arange(NUM_CLASSES))
+    ax_bar.set_xticklabels([c[:3] for c in CLASS_NAMES], rotation=45, fontsize=7.5)
+    ax_bar.grid(True, axis='y', linestyle=':', alpha=0.5)
+
+fig.suptitle(
+    'Примеры предсказаний базовой CNN: сверху - верные (зеленый), снизу - ошибки (красный)',
+    fontsize=13,
+    fontweight='bold',
+    y=0.99,
+)
+plt.tight_layout(rect=[0, 0, 1, 0.96])
+save_plot('fig4_predictions_gallery.png')
+plt.show()
+
+# --- Ячейка кода 9 ---
+# Извлекаем веса (3, 3, 3, 32) и смещения (32,) первого сверточного слоя
+conv1_weights, conv1_biases = baseline_model.get_layer('conv1').get_weights()
+print(f'Форма тензора весов conv1: {conv1_weights.shape}, min={conv1_weights.min():.3f},
+    max={conv1_weights.max():.3f}')
+
+# Вычисляем карты признаков на одном тестовом объекте (функциональный проход через conv1)
+sample_img = X_test[7:8]
+conv1_layer = baseline_model.get_layer('conv1')
+feature_maps = conv1_layer(sample_img).numpy()[0]  # форма (32, 32, 32)
+
+fig = plt.figure(figsize=(14.5, 6.2))
+outer_gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.18)
+
+# Левая часть: все 32 обученных RGB-фильтра 3x3 (сетка 4x8)
+gs_filt = outer_gs[0].subgridspec(4, 8, hspace=0.35, wspace=0.18)
+for i in range(32):
+    r, c = divmod(i, 8)
+    ax = fig.add_subplot(gs_filt[r, c])
+    f = conv1_weights[..., i]
+    f_norm = (f - f.min()) / (f.max() - f.min() + 1e-8)
+    ax.imshow(f_norm)
+    ax.set_title(f'#{i}', fontsize=8, pad=2)
+    ax.axis('off')
+
+# Правая часть: первые 16 карт признаков conv1 для тестовой картинки (сетка 4x4)
+gs_maps = outer_gs[1].subgridspec(4, 4, hspace=0.35, wspace=0.15)
+for i in range(16):
+    r, c = divmod(i, 4)
+    ax = fig.add_subplot(gs_maps[r, c])
+    ax.imshow(feature_maps[..., i], cmap='viridis')
+    ax.set_title(f'Карта #{i}', fontsize=8, pad=2)
+    ax.axis('off')
+
+fig.suptitle(
+    f'Слой conv1: слева - 32 обученных RGB-фильтра 3x3, справа - первые 16 карт откликов
+        ({CLASS_NAMES[y_test_int[7]]})',
+    fontsize=12.5,
+    fontweight='bold',
+    y=0.98,
+)
+save_plot('fig5_conv1_filters.png')
+plt.show()
+
+# --- Ячейка кода 10 ---
+# Фиксируем seed перед построением улучшенной CNN
+keras.utils.set_random_seed(RANDOM_STATE)
+
+improved_model = models.Sequential([
+    layers.Input(shape=(32, 32, 3), name='input_rgb'),
+
+    # Блок 1: 32 фильтра + BatchNorm + MaxPool + Dropout(0.25)
+    layers.Conv2D(32, (3, 3), padding='same', use_bias=False, name='imp_conv1'),
+    layers.BatchNormalization(name='imp_bn1'),
+    layers.Activation('relu', name='imp_relu1'),
+    layers.MaxPooling2D((2, 2), name='imp_pool1'),
+    layers.Dropout(0.25, name='imp_drop1'),
+
+    # Блок 2: две свертки по 64 фильтра + BatchNorm + MaxPool + Dropout(0.35)
+    layers.Conv2D(64, (3, 3), padding='same', use_bias=False, name='imp_conv2a'),
+    layers.BatchNormalization(name='imp_bn2a'),
+    layers.Activation('relu', name='imp_relu2a'),
+    layers.Conv2D(64, (3, 3), padding='same', use_bias=False, name='imp_conv2b'),
+    layers.BatchNormalization(name='imp_bn2b'),
+    layers.Activation('relu', name='imp_relu2b'),
+    layers.MaxPooling2D((2, 2), name='imp_pool2'),
+    layers.Dropout(0.35, name='imp_drop2'),
+
+    # Блок 3: две свертки по 128 фильтров + BatchNorm + MaxPool + Dropout(0.40)
+    layers.Conv2D(128, (3, 3), padding='same', use_bias=False, name='imp_conv3a'),
+    layers.BatchNormalization(name='imp_bn3a'),
+    layers.Activation('relu', name='imp_relu3a'),
+    layers.Conv2D(128, (3, 3), padding='same', use_bias=False, name='imp_conv3b'),
+    layers.BatchNormalization(name='imp_bn3b'),
+    layers.Activation('relu', name='imp_relu3b'),
+    layers.MaxPooling2D((2, 2), name='imp_pool3'),
+    layers.Dropout(0.40, name='imp_drop3'),
+
+    # Компактная полносвязная голова с BatchNorm и усиленным Dropout(0.50)
+    layers.Flatten(name='imp_flatten'),
+    layers.Dense(128, use_bias=False, name='imp_fc1'),
+    layers.BatchNormalization(name='imp_bn_fc'),
+    layers.Activation('relu', name='imp_relu_fc'),
+    layers.Dropout(0.50, name='imp_drop_fc'),
+    layers.Dense(NUM_CLASSES, activation='softmax', name='predictions'),
+], name='improved_cnn')
+
+improved_model.summary()
+
+EPOCHS_IMP = 12
+BATCH_SIZE_IMP = 64
+LR_IMP = 1.5e-3
+
+reduce_lr = callbacks.ReduceLROnPlateau(
+    monitor='val_loss', factor=0.5, patience=2, min_lr=1e-5, verbose=1
+)
+
+improved_model.compile(
+    optimizer=optimizers.Adam(learning_rate=LR_IMP),
+    loss='categorical_crossentropy',
+    metrics=['accuracy'],
+)
+
+history_imp = improved_model.fit(
+    X_train,
+    y_train_ohe,
+    epochs=EPOCHS_IMP,
+    batch_size=BATCH_SIZE_IMP,
+    validation_data=(X_val, y_val_ohe),
+    callbacks=[reduce_lr],
+    verbose=2,
+)
+
+# Итоговая оценка улучшенной модели на тестовой выборке
+imp_test_loss, imp_test_acc = improved_model.evaluate(X_test, y_test_ohe, verbose=0)
+imp_proba = improved_model.predict(X_test, verbose=0)
+imp_pred = imp_proba.argmax(axis=1)
+
+print(f'\nУлучшенная CNN: Test Loss = {imp_test_loss:.4f} | Test Accuracy = {imp_test_acc *
+    100:.2f}%')
+print(f'Прирост точности относительно базовой CNN: +{(imp_test_acc - base_test_acc) *
+    100:.2f} п.п.')
+
+report_imp = classification_report(
+    y_test_int, imp_pred, target_names=CLASS_NAMES, output_dict=True, zero_division=0
+)
+df_imp_cls = pd.DataFrame(report_imp).T.loc[CLASS_NAMES, ['precision', 'recall', 'f1-score',
+    'support']]
+df_imp_cls.columns = ['Precision', 'Recall', 'F1-score', 'Support']
+df_imp_cls['Support'] = df_imp_cls['Support'].astype(int)
+df_imp_cls.to_csv(os.path.join(RESULTS_DIR, 'improved_per_class_metrics.csv'),
+    encoding='utf-8-sig')
+
+# --- Ячейка кода 11 ---
+# 4-панельный дашборд сравнения базовой и улучшенной CNN
+hist_i = history_imp.history
+epochs_i = np.arange(1, EPOCHS_IMP + 1)
+cm_imp = confusion_matrix(y_test_int, imp_pred)
+
+fig, axes = plt.subplots(2, 2, figsize=(14.5, 10.5))
+
+# 1. Динамика val_accuracy
+axes[0, 0].plot(epochs_b, np.array(hist_b['val_accuracy']) * 100, 'o--', color='#7F8C8D',
+    lw=2,
+                label=f'Базовая (test={base_test_acc * 100:.2f}%)')
+axes[0, 0].plot(epochs_i, np.array(hist_i['val_accuracy']) * 100, 's-', color='#27AE60',
+    lw=2.3,
+                label=f'Улучшенная (test={imp_test_acc * 100:.2f}%)')
+axes[0, 0].set_title('Точность на валидации по эпохам', fontweight='bold')
+axes[0, 0].set_xlabel('Эпоха')
+axes[0, 0].set_ylabel('Validation Accuracy, %')
+axes[0, 0].grid(True, linestyle=':', alpha=0.6)
+axes[0, 0].legend(loc='lower right')
+
+# 2. Динамика val_loss
+axes[0, 1].plot(epochs_b, hist_b['val_loss'], 'o--', color='#7F8C8D', lw=2, label='Базовая
+    val_loss')
+axes[0, 1].plot(epochs_i, hist_i['val_loss'], 's-', color='#27AE60', lw=2.3,
+    label='Улучшенная val_loss')
+axes[0, 1].set_title('Функция потерь на валидации по эпохам', fontweight='bold')
+axes[0, 1].set_xlabel('Эпоха')
+axes[0, 1].set_ylabel('Validation Loss')
+axes[0, 1].grid(True, linestyle=':', alpha=0.6)
+axes[0, 1].legend(loc='upper right')
+
+# 3. Поклассовое сравнение F1-score
+x_cls = np.arange(NUM_CLASSES)
+w_bar = 0.38
+axes[1, 0].bar(x_cls - w_bar / 2, df_base_cls['F1-score'], width=w_bar, color='#95A5A6',
+    label='Базовая CNN')
+axes[1, 0].bar(x_cls + w_bar / 2, df_imp_cls['F1-score'], width=w_bar, color='#27AE60',
+    label='Улучшенная CNN')
+axes[1, 0].set_xticks(x_cls)
+axes[1, 0].set_xticklabels(CLASS_NAMES, rotation=30, ha='right')
+axes[1, 0].set_ylim(0.45, 1.0)
+axes[1, 0].set_title('Прирост F1-score по каждому из 10 классов', fontweight='bold')
+axes[1, 0].set_ylabel('F1-score')
+axes[1, 0].grid(True, axis='y', linestyle=':', alpha=0.6)
+axes[1, 0].legend()
+
+# 4. Матрица путаницы улучшенной модели
+sns.heatmap(
+    cm_imp,
+    annot=True,
+    fmt='d',
+    cmap='Greens',
+    xticklabels=CLASS_NAMES,
+    yticklabels=CLASS_NAMES,
+    cbar=False,
+    ax=axes[1, 1],
+)
+axes[1, 1].set_title(f'Матрица путаницы улучшенной CNN (Test Acc = {imp_test_acc *
+    100:.2f}%)', fontweight='bold')
+axes[1, 1].set_xlabel('Предсказанный класс')
+axes[1, 1].set_ylabel('Истинный класс')
+axes[1, 1].tick_params(axis='x', rotation=30)
+
+plt.tight_layout(pad=2.0)
+save_plot('fig6_baseline_vs_improved.png')
+plt.show()
+
+# Итоговая сводная таблица сравнения двух CNN-архитектур
+df_cnn_summary = pd.DataFrame([
+    {
+        'Модель': 'Базовая CNN (2 Conv + MaxPool)',
+        'Всего параметров': int(baseline_model.count_params()),
+        'Batch Size': BATCH_SIZE_BASE,
+        'LR старт': LR_BASE,
+        'Эпох': EPOCHS_BASE,
+        'Train Acc (%)': round(hist_b['accuracy'][-1] * 100, 2),
+        'Val Acc (%)': round(hist_b['val_accuracy'][-1] * 100, 2),
+        'Test Acc (%)': round(base_test_acc * 100, 2),
+        'Test Loss': round(base_test_loss, 4),
+        'Macro F1': round(report_base['macro avg']['f1-score'], 4),
+    },
+    {
+        'Модель': 'Улучшенная CNN (4 Conv + BN + Drop + ReduceLR)',
+        'Всего параметров': int(improved_model.count_params()),
+        'Batch Size': BATCH_SIZE_IMP,
+        'LR старт': LR_IMP,
+        'Эпох': EPOCHS_IMP,
+        'Train Acc (%)': round(hist_i['accuracy'][-1] * 100, 2),
+        'Val Acc (%)': round(hist_i['val_accuracy'][-1] * 100, 2),
+        'Test Acc (%)': round(imp_test_acc * 100, 2),
+        'Test Loss': round(imp_test_loss, 4),
+        'Macro F1': round(report_imp['macro avg']['f1-score'], 4),
+    },
+])
+df_cnn_summary.to_csv(os.path.join(RESULTS_DIR, 'cnn_models_comparison.csv'), index=False,
+    encoding='utf-8-sig')
+display(df_cnn_summary.style.highlight_max(subset=['Test Acc (%)', 'Macro F1'],
+    color='#D4EDDA')
+        .highlight_min(subset=['Test Loss'], color='#D4EDDA'))
+
+# --- Ячейка кода 12 ---
+# 1. Данные и постановка задачи строго по примеру из лекции "04 Optimizers Keras"
+np.random.seed(9)
+n_pts = 50
+x_lin = np.random.uniform(-2.0, 2.5, n_pts).astype('float32')
+y_lin = (0.02 * x_lin + 2.0 + 0.01 * np.random.randn(n_pts)).astype('float32')
+
+# Точное аналитическое решение МНК (нормальное уравнение из лекции 06)
+X_design = np.column_stack([np.ones_like(x_lin), x_lin])
+w_ols = np.linalg.inv(X_design.T @ X_design) @ X_design.T @ y_lin
+print(f'Аналитический оптимум МНК: w0* = {w_ols[0]:.4f}, w1* = {w_ols[1]:.4f}')
+
+# Фиксированная последовательность 50 мини-батчей по 10 примеров (общая для всех методов)
+N_ITERS = 50
+BATCH_OPT = 10
+W_INIT = np.array([-9.0, 0.5], dtype=np.float32)
+
+rng_batches = np.random.default_rng(RANDOM_STATE)
+fixed_batches = [rng_batches.choice(n_pts, size=BATCH_OPT, replace=False) for _ in
+    range(N_ITERS)]
+
+
+def mse_full(w: np.ndarray) -> float:
+    return float(np.mean((w[0] + w[1] * x_lin - y_lin) ** 2))
+
+
+def grad_mse_batch(w: np.ndarray, idx: np.ndarray) -> np.ndarray:
+    xb, yb = x_lin[idx], y_lin[idx]
+    err = (w[0] + w[1] * xb) - yb
+    return np.array([2.0 * np.mean(err), 2.0 * np.mean(err * xb)], dtype=np.float32)
+
+
+# 2. Чистая реализация трех оптимизаторов на NumPy (в float32 для точного сравнения с Keras)
+def run_numpy_optimizer(mode: str, lr=0.35, b1=0.9, b2=0.99, eps=1e-7, wd=0.05):
+    w = W_INIT.copy()
+    m = np.zeros_like(w)
+    v = np.zeros_like(w)
+    v_max = np.zeros_like(w)
+    lr32, b1_32, b2_32, eps32, wd32 = map(np.float32, (lr, b1, b2, eps, wd))
+
+    w_hist = [w.copy()]
+    loss_hist = [mse_full(w)]
+    step_norms = []
+
+    for t, idx in enumerate(fixed_batches, start=1):
+        g = grad_mse_batch(w, idx)
+        w_prev = w.copy()
+
+        # Раздельное затухание весов для AdamW (вынесено из адаптивного знаменателя)
+        if mode == 'AdamW':
+            w = w - lr32 * wd32 * w
+
+        # Первый и второй моменты
+        m = b1_32 * m + np.float32(1.0 - b1) * g
+        v = b2_32 * v + np.float32(1.0 - b2) * (g * g)
+        alpha = np.float32(lr * np.sqrt(1.0 - b2 ** t) / (1.0 - b1 ** t))
+
+        # В AMSGrad используем неубывающий максимум v_max вместо v
+        if mode == 'AMSGrad':
+            v_max = np.maximum(v_max, v)
+            denom = np.sqrt(v_max) + eps32
+        else:
+            denom = np.sqrt(v) + eps32
+
+        w = w - (alpha * m) / denom
+
+        w_hist.append(w.copy())
+        loss_hist.append(mse_full(w))
+        step_norms.append(float(np.linalg.norm(w - w_prev)))
+
+    return np.array(w_hist), np.array(loss_hist), np.array(step_norms)
+
+
+def verify_with_keras(mode: str, lr=0.35, b1=0.9, b2=0.99, eps=1e-7, wd=0.05):
+    """Эталонная проверка на 50 идентичных шагах с встроенными оптимизаторами Keras 3."""
+    w_var = tf.Variable(W_INIT.copy(), dtype=tf.float32)
+    if mode == 'Adam':
+        opt = optimizers.Adam(learning_rate=lr, beta_1=b1, beta_2=b2, epsilon=eps)
+    elif mode == 'AdamW':
+        opt = optimizers.AdamW(learning_rate=lr, weight_decay=wd, beta_1=b1, beta_2=b2,
+            epsilon=eps)
+    else:
+        opt = optimizers.Adam(learning_rate=lr, beta_1=b1, beta_2=b2, epsilon=eps,
+            amsgrad=True)
+
+    for idx in fixed_batches:
+        xb, yb = tf.constant(x_lin[idx]), tf.constant(y_lin[idx])
+        with tf.GradientTape() as tape:
+            loss = tf.reduce_mean(((w_var[0] + w_var[1] * xb) - yb) ** 2)
+        grads = tape.gradient(loss, [w_var])
+        opt.apply_gradients(zip(grads, [w_var]))
+    return w_var.numpy()
+
+
+opt_results = {}
+verify_rows = []
+for name in ['Adam', 'AdamW', 'AMSGrad']:
+    wh, lh, sn = run_numpy_optimizer(name)
+    w_keras = verify_with_keras(name)
+    diff = float(np.max(np.abs(wh[-1] - w_keras)))
+    opt_results[name] = {'w': wh, 'loss': lh, 'step': sn, 'w_keras': w_keras, 'diff': diff}
+    verify_rows.append({
+        'Оптимизатор': name,
+        'w0 (шаг 50)': round(float(wh[-1, 0]), 5),
+        'w1 (шаг 50)': round(float(wh[-1, 1]), 5),
+        'MSE (шаг 50)': round(float(lh[-1]), 5),
+        'Средний ||dw||': round(float(np.mean(sn)), 4),
+        'Макс. расхождение с Keras': f'{diff:.2e}',
+    })
+
+df_opt_verify = pd.DataFrame(verify_rows)
+display(df_opt_verify)
+
+# --- Ячейка кода 13 ---
+# Визуализация 1 для Части 2: 3D-поверхность потерь (как в лекции) + 2D-линии уровня
+w1_grid = np.linspace(-1.5, 1.5, 90)
+w0_grid = np.linspace(-10.0, 5.0, 90)
+W1_mesh, W0_mesh = np.meshgrid(w1_grid, w0_grid)
+Z_mse = np.mean((W0_mesh[..., None] + W1_mesh[..., None] * x_lin - y_lin) ** 2, axis=-1)
+
+opt_styles = {
+    'Adam': ('#2980B9', 'o', '-'),
+    'AdamW': ('#27AE60', 's', '-'),
+    'AMSGrad': ('#E74C3C', '^', '--'),
+}
+
+fig = plt.figure(figsize=(15, 6.0))
+
+# Левая панель: 3D-поверхность MSE и траектории оптимизаторов
+ax3d = fig.add_subplot(1, 2, 1, projection='3d')
+ax3d.plot_surface(W0_mesh, W1_mesh, Z_mse, alpha=0.35, cmap='coolwarm', edgecolor='none')
+for name, (col, mrk, ls) in opt_styles.items():
+    wh = opt_results[name]['w']
+    lh = opt_results[name]['loss']
+    ax3d.plot(wh[:, 0], wh[:, 1], lh, color=col, linestyle=ls, marker=mrk, markersize=3.5,
+        lw=2.0, label=name)
+ax3d.scatter([w_ols[0]], [w_ols[1]], [mse_full(w_ols)], color='black', s=65, marker='*',
+    label='Оптимум МНК')
+ax3d.set_xlabel('w0 (сдвиг)')
+ax3d.set_ylabel('w1 (наклон)')
+ax3d.set_zlabel('MSE')
+ax3d.set_title('3D-поверхность MSE и траектории (50 итераций)', fontweight='bold')
+ax3d.view_init(elev=28, azim=-50)
+ax3d.legend(loc='upper left', fontsize=9)
+
+# Правая панель: 2D-линии уровня MSE
+ax2d = fig.add_subplot(1, 2, 2)
+levels = np.geomspace(0.01, Z_mse.max(), 18)
+cs = ax2d.contour(W0_mesh, W1_mesh, Z_mse, levels=levels, cmap='Greys', alpha=0.65)
+ax2d.clabel(cs, levels[:5], fmt='%.2f', fontsize=8)
+for name, (col, mrk, ls) in opt_styles.items():
+    wh = opt_results[name]['w']
+    ax2d.plot(wh[:, 0], wh[:, 1], color=col, linestyle=ls, marker=mrk, markevery=5,
+        markersize=5.5, lw=2.1, label=name)
+    ax2d.scatter(wh[-1, 0], wh[-1, 1], color=col, s=75, edgecolor='black', zorder=5)
+ax2d.scatter([W_INIT[0]], [W_INIT[1]], color='#8E44AD', s=80, marker='D', zorder=6,
+    label='Старт (-9.0, 0.5)')
+ax2d.scatter([w_ols[0]], [w_ols[1]], color='black', s=110, marker='*', zorder=7,
+    label='Оптимум МНК')
+ax2d.set_xlabel('Вес w0 (сдвиг)')
+ax2d.set_ylabel('Вес w1 (наклон)')
+ax2d.set_title('Траектории в плоскости весов (w0, w1)', fontweight='bold')
+ax2d.grid(True, linestyle=':', alpha=0.5)
+ax2d.legend(loc='lower right', fontsize=9)
+
+plt.tight_layout(pad=2.0)
+save_plot('fig7_optimizers_trajectories_3d_2d.png')
+plt.show()
+
+# Визуализация 2 для Части 2: пошаговая динамика w0, w1 и log10(MSE) на 50 итерациях
+iters = np.arange(0, N_ITERS + 1)
+fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.5))
+
+for name, (col, mrk, ls) in opt_styles.items():
+    wh = opt_results[name]['w']
+    lh = opt_results[name]['loss']
+    axes[0].plot(iters, wh[:, 0], color=col, linestyle=ls, lw=2.1, label=name)
+    axes[1].plot(iters, wh[:, 1], color=col, linestyle=ls, lw=2.1, label=name)
+    axes[2].semilogy(iters, lh, color=col, linestyle=ls, lw=2.1, label=name)
+
+axes[0].axhline(w_ols[0], color='black', ls=':', lw=1.4, label=f'МНК w0*={w_ols[0]:.2f}')
+axes[0].set_title('Эволюция веса w0 за 50 шагов', fontweight='bold')
+axes[0].set_xlabel('Итерация')
+axes[0].set_ylabel('Значение w0')
+axes[0].grid(True, linestyle=':', alpha=0.6)
+axes[0].legend(fontsize=8.5)
+
+axes[1].axhline(w_ols[1], color='black', ls=':', lw=1.4, label=f'МНК w1*={w_ols[1]:.2f}')
+axes[1].set_title('Эволюция веса w1 за 50 шагов', fontweight='bold')
+axes[1].set_xlabel('Итерация')
+axes[1].set_ylabel('Значение w1')
+axes[1].grid(True, linestyle=':', alpha=0.6)
+axes[1].legend(fontsize=8.5)
+
+axes[2].set_title('Снижение MSE (логарифмическая шкала)', fontweight='bold')
+axes[2].set_xlabel('Итерация')
+axes[2].set_ylabel('MSE')
+axes[2].grid(True, linestyle=':', alpha=0.6)
+axes[2].legend(fontsize=8.5)
+
+plt.tight_layout(pad=1.8)
+save_plot('fig8_optimizers_weights_50_iters.png')
+plt.show()
+
+# Таблица контрольных точек по итерациям 0, 5, 10, 20, 35, 50
+checkpoints = [0, 5, 10, 20, 35, 50]
+rows_ckpt = []
+for step in checkpoints:
+    row = {'Итерация': step}
+    for name in ['Adam', 'AdamW', 'AMSGrad']:
+        w_s = opt_results[name]['w'][step]
+        l_s = opt_results[name]['loss'][step]
+        row[f'{name}: w0'] = round(float(w_s[0]), 4)
+        row[f'{name}: w1'] = round(float(w_s[1]), 4)
+        row[f'{name}: MSE'] = round(float(l_s), 4)
+    rows_ckpt.append(row)
+
+df_opt_50 = pd.DataFrame(rows_ckpt)
+df_opt_50.to_csv(os.path.join(RESULTS_DIR, 'optimizers_50_iters_comparison.csv'),
+    index=False, encoding='utf-8-sig')
+display(df_opt_50)
+\end{CodeListing}
+
+% ==============================================================================
+% 6. СКРИНШОТЫ ВЫПОЛНЕНИЯ ИНДИВИДУАЛЬНОГО ЗАДАНИЯ
+% ==============================================================================
+\section{Скриншоты выполнения индивидуального задания}
+
+На рисунке 1 представлены характерные изображения всех 10 классов набора \texttt{CIFAR-10} и гистограмма нормированных яркостей цветовых каналов R, G, B после приведения к формату \texttt{float32} в диапазоне $[0, 1]$. Выборка идеально сбалансирована: по $4\,500$ изображений каждого класса в обучении, $500$ в стратифицированной валидации и $1\,000$ в тесте.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{images/fig1_cifar10_samples.png}
+    \caption{Примеры изображений 10 классов набора CIFAR-10 и распределение нормированных RGB-каналов}
+    \label{fig:samples}
+\end{figure}
+
+На рисунке 2 показаны кривые функции потерь и точности базовой CNN за 15 эпох. После 7--8-й эпохи ошибка на обучении продолжает убывать, тогда как на валидации стабилизируется и начинает расти --- проявляется переобучение из-за концентрации более $96\%$ весов модели в слое \texttt{Flatten} $\to$ \texttt{Dense(128)}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{images/fig2_baseline_learning_curves.png}
+    \caption{Динамика потерь и точности базовой CNN на обучающей и валидационной выборках}
+    \label{fig:base_curves}
+\end{figure}
+
+Оценка базовой модели на тестовой выборке дала точность $70.44\%$ (\texttt{Test Loss} $= 0.8988$). Матрица путаницы приведена на рисунке 3, а галерея верных и ошибочных предсказаний со столбиками вероятностей Softmax --- на рисунке 4. Наиболее высокие результаты получены на классе «Корабль», а основная путаница возникает между визуально близкими классами низкого разрешения $32\times 32$ (прежде всего «Кошка» и «Собака», а также «Автомобиль» и «Грузовик»).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{images/fig3_baseline_confusion_matrix.png}
+    \caption{Матрица путаницы базовой CNN на тестовой выборке CIFAR-10}
+    \label{fig:base_cm}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{images/fig4_predictions_gallery.png}
+    \caption{Примеры верных и ошибочных предсказаний базовой CNN с распределением вероятностей Softmax}
+    \label{fig:preds}
+\end{figure}
+
+На рисунке 5 визуализированы все 32 обученных RGB-фильтра размером $3\times 3$ первого сверточного слоя \texttt{conv1} после пофильтрового $\min$-$\max$ масштабирования в диапазон $[0, 1]$, а также 16 соответствующих карт откликов для тестового изображения. Видны фильтры цветовых переходов и детекторы локальных границ разных ориентаций.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig5_conv1_filters.png}
+    \caption{Обученные фильтры 3x3 первого сверточного слоя conv1 и карты их активаций}
+    \label{fig:filters}
+\end{figure}
+
+Результаты модернизированной архитектуры (4 сверточных слоя $32\to 64\to 128$, \texttt{BatchNormalization} с \texttt{use\_bias=False}, усиленный послойный \texttt{Dropout}, уменьшенный \texttt{batch\_size = 64}, стартовый шаг $1.5\cdot 10^{-3}$ и \texttt{ReduceLROnPlateau}) сопоставлены с базовой сетью на рисунке 6 и в таблице 1. Поклассовые метрики качества приведены в таблице 2. Улучшение архитектуры обеспечило прирост тестовой точности на $+9.45$ п.п. (до $79.89\%$) и снижение функции потерь на $-0.3202$ (до $0.5786$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig6_baseline_vs_improved.png}
+    \caption{Сравнение базовой и улучшенной CNN: кривые валидации, прирост F1-меры и матрица путаницы}
+    \label{fig:compare}
+\end{figure}
+
+\begin{table}[H]
+    \caption{Сводное сравнение базовой и улучшенной архитектур CNN на CIFAR-10}
+    \label{tab:cnn_compare}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{Xrrrrrrrrr}
+        \toprule
+        \textbf{Модель} & \textbf{Парам.} & \textbf{Batch} & \textbf{LR} & \textbf{Эп.} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Loss} & \textbf{F1} \\
+        \midrule
+                Базовая CNN (2 Conv + MaxPool) & 545\,098 & 128 & 0.001 & 15 & 80.57\% & 69.88\% & \textbf{70.44\%} & 0.8988 & 0.7028 \\
+        Улучшенная CNN (4 Conv + BN + Drop + ReduceLR) & 542\,954 & 64 & 0.0015 & 12 & 81.02\% & 81.10\% & \textbf{79.89\%} & 0.5786 & 0.7951 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Сравнение метрик по классам CIFAR-10 для базовой и улучшенной моделей}
+    \label{tab:per_class}
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{Xrrrrrrr}
+        \toprule
+        \textbf{Класс} & \textbf{Prec (Base)} & \textbf{Rec (Base)} & \textbf{F1 (Base)} & \textbf{Prec (Imp)} & \textbf{Rec (Imp)} & \textbf{F1 (Imp)} & \textbf{Прирост F1} \\
+        \midrule
+                Самолет & 0.7550 & 0.7610 & 0.7580 & 0.7905 & 0.8530 & \textbf{0.8206} & +6.26\,п.п. \\
+        Автомобиль & 0.8280 & 0.7460 & 0.7849 & 0.9472 & 0.8430 & \textbf{0.8921} & +10.72\,п.п. \\
+        Птица & 0.6918 & 0.4870 & 0.5716 & 0.8524 & 0.5950 & \textbf{0.7008} & +12.92\,п.п. \\
+        Кошка & 0.5114 & 0.5180 & 0.5147 & 0.7323 & 0.5800 & \textbf{0.6473} & +13.27\,п.п. \\
+        Олень & 0.7079 & 0.6350 & 0.6695 & 0.6963 & 0.8460 & \textbf{0.7639} & +9.44\,п.п. \\
+        Собака & 0.5701 & 0.6550 & 0.6096 & 0.7680 & 0.6720 & \textbf{0.7168} & +10.72\,п.п. \\
+        Лягушка & 0.7528 & 0.8190 & 0.7845 & 0.8419 & 0.8470 & \textbf{0.8445} & +6.00\,п.п. \\
+        Лошадь & 0.7328 & 0.7680 & 0.7500 & 0.7404 & 0.9070 & \textbf{0.8153} & +6.53\,п.п. \\
+        Корабль & 0.8670 & 0.7890 & 0.8262 & 0.8498 & 0.9280 & \textbf{0.8872} & +6.10\,п.п. \\
+        Грузовик & 0.6755 & 0.8660 & 0.7590 & 0.8138 & 0.9180 & \textbf{0.8628} & +10.38\,п.п. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Для проверки требований о переносе сети на другие наборы данных в таблице 3 сведены необходимые архитектурные изменения при переходе к \texttt{MNIST}, \texttt{CIFAR-100} и \texttt{ImageNet}.
+
+\begin{table}[H]
+    \caption{Необходимые модификации разработанной CNN для наборов MNIST, CIFAR-100 и ImageNet}
+    \label{tab:datasets_adapt}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{p{2.4cm}p{2.9cm}p{3.5cm}X}
+        \toprule
+        \textbf{Аспект} & \textbf{MNIST} & \textbf{CIFAR-100} & \textbf{ImageNet (ILSVRC)} \\
+        \midrule
+        Вход \texttt{input\_shape} & \texttt{(28, 28, 1)} (1 канал) & \texttt{(32, 32, 3)} (3 канала) & \texttt{(224, 224, 3)} (площадь в 49 раз выше) \\
+        Выходной слой & \texttt{Dense(10, softmax)} & \texttt{Dense(100, softmax)} & \texttt{Dense(1000, softmax)} \\
+        Архитектура и голова & Упрощение до 2 \texttt{Conv2D} ($16\to 32$), умеренный \texttt{Dropout} & Шире каналы, skip-связи ResNet и \texttt{GlobalAveragePooling2D} & Входной stem (\texttt{stride=2}), 50+ Bottleneck-слоев, \texttt{GlobalAveragePooling2D} \\
+        Обучение и данные & Простая задача ($\approx 99\%$) & Всего 500 фото/класс: сильные аугментации, Label Smoothing & Потоковый \texttt{tf.data}, \texttt{float16}, CosineDecay, метрики Top-1 и Top-5 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Во второй части работы реализованы с нуля алгоритмы \texttt{AdamW} и \texttt{AMSGrad} и проведено сравнение с \texttt{Adam} на 50 итерациях задачи регрессии из лекционного курса. Траектории весов на 3D-поверхности и в 2D-пространстве $(w_0, w_1)$ показаны на рисунке 7, пошаговая эволюция весов и логарифм ошибки --- на рисунке 8, итоговая сверка с \texttt{Keras} --- в таблице 4, а динамика по контрольным итерациям --- в таблице 5.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig7_optimizers_trajectories_3d_2d.png}
+    \caption{Траектории оптимизаторов Adam, AdamW и AMSGrad за 50 итераций на 3D-поверхности и линиях уровня MSE}
+    \label{fig:opt_3d_2d}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/fig8_optimizers_weights_50_iters.png}
+    \caption{Динамика весов w0, w1 и ошибки MSE за 50 итераций для Adam, AdamW и AMSGrad}
+    \label{fig:opt_50}
+\end{figure}
+
+\begin{table}[H]
+    \caption{Итоговые значения весов на 50-й итерации и проверка совпадения с Keras}
+    \label{tab:opt_verify}
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{Xrrrrr}
+        \toprule
+        \textbf{Оптимизатор} & \textbf{$w_0$ (шаг 50)} & \textbf{$w_1$ (шаг 50)} & \textbf{MSE (шаг 50)} & \textbf{Средний $\|\Delta w\|_2$} & \textbf{Макс. расх. с Keras} \\
+        \midrule
+                Adam & 2.41481 & -0.03543 & 0.15865 & 0.2523 & \texttt{4.77e-07} \\
+        AdamW & 2.14967 & 0.04425 & 0.02749 & 0.2434 & \texttt{2.38e-07} \\
+        AMSGrad & 2.31631 & -0.02383 & 0.09227 & 0.2502 & \texttt{7.15e-07} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Сравнение изменения весов (w0, w1) и MSE на контрольных итерациях}
+    \label{tab:opt_50_ckpt}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{Xrrrrrrrrr}
+        \toprule
+        \textbf{Итер.} & \textbf{Adam $w_0$} & \textbf{Adam $w_1$} & \textbf{Adam MSE} & \textbf{AdamW $w_0$} & \textbf{AdamW $w_1$} & \textbf{AdamW MSE} & \textbf{AMSG $w_0$} & \textbf{AMSG $w_1$} & \textbf{AMSG MSE} \\
+        \midrule
+                0 & -9.0000 & 0.5000 & 116.7399 & -9.0000 & 0.5000 & 116.7399 & -9.0000 & 0.5000 & 116.7399 \\
+        5 & -7.2575 & 1.1333 & 78.9668 & -6.5604 & 1.0866 & 67.3908 & -7.2575 & 1.1333 & 78.9668 \\
+        10 & -5.5593 & 2.0240 & 51.5539 & -4.3886 & 1.8234 & 36.9512 & -5.5592 & 2.0225 & 51.5520 \\
+        20 & -2.4970 & 1.8909 & 19.6062 & -1.0124 & 1.3311 & 8.9335 & -2.4969 & 1.8924 & 19.6106 \\
+        35 & 0.8538 & 0.1675 & 1.2042 & 1.6399 & -0.0912 & 0.1877 & 0.8201 & 0.1798 & 1.2726 \\
+        50 & 2.4148 & -0.0354 & 0.1587 & 2.1497 & 0.0442 & 0.0275 & 2.3163 & -0.0238 & 0.0923 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ==============================================================================
+% 7. ВЫВОДЫ ПО ЛАБОРАТОРНОЙ РАБОТЕ
+% ==============================================================================
+\section{Выводы}
+
+В ходе выполнения лабораторной работы:
+\begin{enumerate}
+    \item Подготовлен набор данных \texttt{CIFAR-10} с приведением пикселей к \texttt{float32} в $[0, 1]$, стратифицированным выделением $5\,000$ валидационных примеров без утечки теста и One-Hot кодированием меток.
+    \item Построена и обучена базовая CNN (2 сверточных слоя, \texttt{MaxPooling2D}, \texttt{Flatten}, \texttt{Dense(128)}, \texttt{Dropout(0.3)}, \texttt{Softmax}), достигшая тестовой точности $70.44\%$ при \texttt{Test Loss} $= 0.8988$. Визуализированы матрица путаницы, примеры предсказаний и 32 обученных RGB-фильтра слоя \texttt{conv1}.
+    \item Модернизация сети (увеличение глубины до 4 сверток с $32\to 64\to 128$ фильтрами, \texttt{BatchNormalization} при \texttt{use\_bias=False}, усиление \texttt{Dropout} до $0.25$--$0.50$, уменьшение батча до $64$ и планировщик \texttt{ReduceLROnPlateau}) повысила точность на тесте до $79.89\%$ ($+9.45$ п.п.), снизила \texttt{Test Loss} до $0.5786$ и улучшила \texttt{Macro F1} до $0.7951$. Лучшее качество достигнуто на классе «Автомобиль», наибольшие ошибки по-прежнему связаны с парой «Кошка»--«Собака» («Кошка»).
+    \item Сформирована матрица инженерных изменений для переноса сети на наборы \texttt{MNIST}, \texttt{CIFAR-100} и \texttt{ImageNet}.
+    \item Реализованы с нуля оптимизаторы \texttt{AdamW} и \texttt{AMSGrad}, доказано их точное совпадение с библиотекой \texttt{Keras} (погрешность весов на уровне $10^{-7}$ в \texttt{float32}) и показано различие траекторий на 50 итерациях: \texttt{Adam} перелетает минимум из-за накопленного импульса, \texttt{AMSGrad} сдерживает перелет за счет памяти пикового градиента $v_t^{\max}$, а \texttt{AdamW} за счет раздельного сжатия весов быстрее приближается к аналитическому оптимуму МНК.
+\end{enumerate}
+
+\end{document}
